@@ -486,3 +486,105 @@ body { background: var(--color-paper); }
   .marquee-track { animation: none; width: auto; }
   .marquee-list { flex-wrap: wrap; justify-content: center; row-gap: var(--space-xl); padding: 0 var(--gutter); }
   .marquee-list[aria-hidden="true"], }
+
+/* =========================================================
+   Mobile (<= 40rem) disejajarkan dengan desktop: komposisi yang sama, skala yang pas untuk layar sempit.
+   ========================================================= */
+@media (max-width: 40rem) {
+  /* Hero: kata raksasa satu baris seperti desktop, foto setinggi layar */
+  .giant { white-space: nowrap; font-size: 8.4vw; line-height: 0.9; letter-spacing: -0.03em; padding: var(--space-md) var(--gutter) var(--space-2xs); }
+  .hero-top { aspect-ratio: auto; }
+  .hero-band { flex: none; height: 62svh; min-height: 360px; }
+  .hero-band img { object-position: 62% 45%; }
+  .hero-intro { padding: var(--space-xl) 0 var(--space-2xl); }
+  .hero-intro .container { gap: var(--space-xl); }
+  .hero h1 { font-size: 2.25rem; line-height: 1.08; text-wrap: balance; }
+  .hero .actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero .actions .btn { padding: 0 var(--space-sm); font-size: var(--text-md); }
+  .facts b { font-size: 1.75rem; }
+
+  /* Judul section + kontrol sebaris, seperti desktop */
+  .h2, .glass .h2 { font-size: 1.875rem; }
+  .sec-head { flex-wrap: nowrap; align-items: center; margin-bottom: var(--space-md); }
+  .sec-head .tools { gap: var(--space-xs); }
+  .sec-head .tools > .btn { display: none; }
+  .arrows { gap: var(--space-xs); flex: none; }
+  .arrow { width: 44px; height: 44px; }
+  .prod-note { margin-top: var(--space-sm); }
+
+  /* Divisi: tab sebaris */
+  .seg { flex-wrap: nowrap; gap: var(--space-xs); }
+  .seg button { flex: 1 1 auto; padding: 0 var(--space-sm); font-size: var(--text-sm); white-space: nowrap; }
+  .divisi .photo-card { padding-top: 200px; }
+  .glass p { font-size: var(--text-md); }
+
+  /* Running logo */
+  .marquee { padding: var(--space-xs) 0; }
+
+  /* Dealer: tiga angka sebaris seperti desktop */
+  .selector { gap: var(--space-xl); }
+  .selector .lede { font-size: var(--text-lg); line-height: 1.5; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+  .stats li { padding: var(--space-sm); }
+  .stats b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+  .stats span { font-size: var(--text-xs); }
+  .selector .btn { width: 100%; }
+
+  /* Artikel: tiga kartu digeser menyamping, bukan ditumpuk */
+  .artikel .head p { font-size: var(--text-md); }
+  .tiles { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; gap: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 var(--gutter) var(--space-xs); scroll-padding-inline: var(--gutter); }
+  .tiles::-webkit-scrollbar { display: none; }
+  .tile { scroll-snap-align: start; aspect-ratio: 4 / 3; }
+  .tile h3 { font-size: 1.25rem; }
+
+  /* FAQ dan penawaran */
+  .faq-grid { gap: var(--space-lg); }
+  .quote-split { gap: var(--space-lg); }
+  .quote-split .lede { font-size: var(--text-lg); }
+  .quote-photo { aspect-ratio: 16 / 9; }
+  #quote .btn { width: 100%; }
+
+  /* Footer: kolom tautan 2 x 2 seperti grid desktop */
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); }
+  .foot-contact .btn { width: 100%; }
+}
+
+/* =========================================================
+   Skala padding: 24 / 40 / 80. Gutter 80 desktop, 40 tablet, 24 mobile. Setiap section 80px atas-bawah.
+   ========================================================= */
+:root { --gutter: var(--pad-l); }
+.sec, .artikel { padding-block: var(--section-pad); }
+.hero-intro { padding-block: var(--section-pad); }
+.foot { padding-block: var(--section-pad) var(--pad-m); }
+.giant { padding-inline: var(--gutter); }
+
+/* Kartu: 24 */
+.facts li, .stats li { padding: var(--pad-s); }
+.prod .body { padding: var(--pad-s) var(--pad-s) 0; }
+.prod { padding-bottom: var(--pad-s); }
+.tile .cap { padding-inline: var(--pad-s); padding-bottom: var(--pad-s); }
+
+/* Panel besar: 40 */
+.glass { padding: var(--pad-m); }
+.cta-bar { padding: var(--pad-m); }
+.quote-split > div:first-child { padding: var(--pad-m); }
+.photo-card .stack { padding: var(--pad-l) 0 var(--pad-l) var(--pad-l); }
+.why-full .why-stack { padding-block: var(--pad-l); margin-left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
+.tiles { padding-inline: var(--gutter); }
+
+@media (max-width: 75rem) {
+  :root { --gutter: var(--pad-m); }
+  .photo-card .stack { padding: var(--pad-m); }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: var(--pad-s); --gap-columns: 16px; }
+  .glass, .cta-bar, .quote-split > div:first-child { padding: var(--pad-s); }
+  .photo-card .stack { padding: var(--pad-s); width: 100%; }
+  .why-full .why-stack { margin: 0 var(--gutter); padding-block: var(--pad-m); width: auto; }
+  .stats li { padding: var(--pad-s) var(--space-md); }
+  .divisi .photo-card { padding-top: 200px; }
+}
+
+/* Kata raksasa: 24px atas-bawah di semua ukuran layar */
+.giant { padding-block: var(--pad-s); }
+@media (max-width: 40rem) { .giant { padding-block: var(--pad-s); } }
