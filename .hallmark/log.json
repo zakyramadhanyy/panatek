@@ -1,0 +1,83 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "millerwelds.com homepage by request",
+  "theme": "custom (millerwelds reference)",
+  "axes": "light/grotesk-heavy/chromatic-blue",
+  "hero": "giant photo-filled word over full-width photo band, H1 and four facts below",
+  "nav": "dark utility bar over white bar with pill search",
+  "footer": "contact block left, four link columns",
+  "imagery": "photographs, Wikimedia Commons 20, by request",
+  "photos": [
+   "Steel_iron_construction_worker_-_8338",
+   "GMAW.welding.af.ncs",
+   "Shower_of_Sparks",
+   "Making_sparks_for_parts_(8625882)",
+   "Welder_at_work_(Unsplash)",
+   "Modern_warehouse_with_pallet_rack_storage_system",
+   "Warehouse-plastic_industry2",
+   "Mig_wielder",
+   "Hinge_on_blue_dumpster",
+   "Wasserhahn"
+  ],
+  "entry": "index.html",
+  "fingerprint": "giant-word/category-rail/glass-on-photo/brand-tiles/product-rail/dark-bar/two-glass-band/map-selector/tile-row/faq/warranty-split",
+  "sections": [
+   "hero",
+   "kategori",
+   "divisi",
+   "brand",
+   "produk",
+   "cta-bar",
+   "mengapa",
+   "dealer",
+   "artikel",
+   "faq",
+   "penawaran",
+   "footer"
+  ],
+  "signature": "giant word BANGUN BERSAMA ANDA cut from the hero photograph",
+  "waived": [],
+  "prompt": "redesign Panatek homepage to match millerwelds.com with the Panatek sitemap",
+  "date": "2026-12-01"
+ },
+ {
+  "shape": "reference-led company profile",
+  "theme": "custom (DESIGN.md)",
+  "axes": "light/geometric-sans/chromatic-yellow",
+  "hero": "poster, full-bleed darkened photo, fact strip at base",
+  "nav": "wordmark left, utility row over nav row",
+  "footer": "dark mast with links and credits",
+  "imagery": "photographs, library 4, darkened, plus 8 product slots",
+  "photos": [
+   "Construction_workers_in_Mexico",
+   "Various_tools_hanging_on_a_pegboard",
+   "Zimmermann_nagelt_Verschalung",
+   "Assortment_of_rusty_pipes_1"
+  ],
+  "entry": "index.html",
+  "fingerprint": "hero-strip/hatched-split/brand-row/product-grid/photo-band/dot-map/articles/faq/form",
+  "sections": [
+   "hero",
+   "divisi",
+   "brand",
+   "produk",
+   "mengapa",
+   "dealer",
+   "artikel",
+   "faq",
+   "penawaran",
+   "footer"
+  ],
+  "signature": "four company facts on the hero base strip",
+  "waived": [
+   "68",
+   "80"
+  ],
+  "prompt": "replicate reference layout with Panatek sitemap",
+  "date": "2026-12-01",
+  "mode": "build"
+ }
+]

@@ -1,0 +1,32 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.5rem; --text-2xl: 1.875rem; --text-3xl: 2.5rem;
+  --text-giant: clamp(3.25rem, 7.3vw, 7.5rem);
+  --text-display: clamp(2.5rem, 2.6vw + 1.2rem, 3.75rem);
+  --text-section: clamp(2rem, 1.6vw + 1.1rem, 3rem); --text-title: 1rem; --text-lead: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 560ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1344px; --gutter: 48px; --gap-columns: 24px; --section-gap-s: 72px; --section-gap: 112px; --section-gap-l: 144px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Gaya millerwelds.com: abu kebiruan terang, tinta hampir hitam, tombol gelap. Biru dari logo Panatek untuk elemen brand. */
+  --color-paper: #F3F7FC; --color-paper-2: #FFFFFF; --color-paper-3: #E6EEF8;
+  --color-ink: #0B1626; --color-ink-2: #23324A; --color-muted: #4A5C75;
+  --color-rule: #DAE3EF; --color-rule-strong: #8C9AA8;
+  --color-accent: #2060BE; --color-accent-hover: #184E9E; --color-accent-ink: #FFFFFF; --color-focus: #2060BE;
+  --color-btn: #2060BE; --color-btn-hover: #184E9E; --color-btn-ink: #FFFFFF;
+  --color-dark: #0A1A33; --color-on-dark: #F4F8FF; --color-on-dark-2: #B9C8DE; --color-dark-rule: rgba(185, 200, 222, 0.22); --color-accent-light: #8EC0FF; --color-dark-card: rgba(255, 255, 255, 0.06); --color-dark-card-edge: rgba(255, 255, 255, 0.12);
+  --color-glass: rgba(243, 247, 252, 0.84); --color-glass-edge: rgba(255, 255, 255, 0.55);
+  --color-steel: #8C9AA8; --mask-solid: #000; --mask-fade-x: linear-gradient(90deg, transparent 0, var(--mask-solid) 8%, var(--mask-solid) 92%, transparent 100%); --shadow-pop: 0 12px 32px rgba(14, 18, 21, 0.12); --color-cap-a: rgba(10, 26, 51, 0.92); --color-cap-b: rgba(10, 26, 51, 0); --color-giant-tint: rgba(10, 26, 51, 0.55);
+
+  --font-display: "Urbanist", ui-sans-serif, system-ui, sans-serif; --font-body: "Urbanist", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --radius-card: 24px; --radius-panel: 16px; --radius-btn: 10px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px rgba(11, 22, 38, 0.05), 0 8px 24px rgba(32, 96, 190, 0.06); --shadow-lift: 0 2px 4px rgba(11, 22, 38, 0.06), 0 18px 40px rgba(32, 96, 190, 0.14); --shadow-btn: 0 6px 18px rgba(32, 96, 190, 0.32);
+  /* Gradien dari biru logo Panatek. Tujuan: memisahkan aksi utama dan permukaan brand gelap dari latar, bukan dekorasi seluruh halaman. */
+  --grad-brand: linear-gradient(135deg, #3A82E4 0%, #2060BE 48%, #143F86 100%);
+  --grad-brand-hover: linear-gradient(135deg, #2F74D6 0%, #184E9E 55%, #0F3170 100%);
+  --grad-deep: linear-gradient(155deg, #10284F 0%, #0A1A33 55%, #071225 100%);
+  --grad-paper: linear-gradient(180deg, #F7FAFE 0%, #EAF1FA 100%);
+  --tracking-display: -0.02em;
+}
