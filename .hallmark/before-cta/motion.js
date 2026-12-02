@@ -1,0 +1,172 @@
+/* Panatek motion: GSAP + ScrollTrigger.
+   Satu sumber untuk semua gerak di halaman. Hanya transform, opacity, dan clip-path.
+   Bila GSAP gagal dimuat atau pengguna memilih kurangi gerakan, konten tetap tampil apa adanya. */
+(function () {
+  var root = document.documentElement;
+  if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('motion'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Satu bahasa gerak untuk seluruh halaman */
+  var M = {
+    ease: 'power3.out',        /* masuk: cepat lalu melambat halus */
+    easeSoft: 'power2.out',    /* hover dan micro-interaction */
+    dur: 1.0,                  /* durasi reveal */
+    durHover: 0.55,            /* durasi hover */
+    stagger: 0.09,             /* jeda antar item dalam satu grup */
+    start: 'top 86%',          /* reveal dimulai saat elemen 14% masuk dari bawah layar */
+    scrub: 0.6                 /* parallax mengikuti scroll dengan sedikit peredaman */
+  };
+
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  gsap.defaults({ ease: M.ease, duration: M.dur });
+
+  /* ---------- Fungsi reusable ---------- */
+
+  /* Reveal satu elemen: naik dan memudar masuk, sekali saja */
+  function reveal(el, dist) {
+    gsap.fromTo(el, { opacity: 0, y: dist }, {
+      opacity: 1, y: 0, clearProps: 'transform',
+      scrollTrigger: { trigger: el, start: M.start, once: true }
+    });
+  }
+
+  /* Reveal grup dengan stagger. yPercent dipakai agar tidak bentrok dengan y milik hover */
+  function staggerIn(items, trigger, distPct) {
+    if (!items.length) return;
+    gsap.fromTo(items, { opacity: 0, yPercent: distPct }, {
+      opacity: 1, yPercent: 0, stagger: M.stagger,
+      scrollTrigger: { trigger: trigger || items[0], start: M.start, once: true }
+    });
+  }
+
+  /* Parallax halus: gambar bergeser di dalam bingkainya */
+  function parallax(img, trigger, amount) {
+    gsap.fromTo(img, { yPercent: -amount }, {
+      yPercent: amount, ease: 'none',
+      scrollTrigger: { trigger: trigger, start: 'top bottom', end: 'bottom top', scrub: M.scrub }
+    });
+  }
+
+  /* Kartu pintar: angkat, skala tipis, zoom gambar. Kembali mulus saat kursor keluar */
+  function smartCard(card, opts) {
+    var img = card.querySelector(opts.img);
+    var enter = function () {
+      gsap.to(card, { y: -opts.lift, scale: opts.scale, duration: M.durHover, ease: M.easeSoft, overwrite: 'auto' });
+      if (img) gsap.to(img, { scale: opts.zoom, duration: M.durHover * 1.6, ease: M.easeSoft, overwrite: 'auto' });
+      card.classList.add('is-hover');
+    };
+    var leave = function () {
+      gsap.to(card, { y: 0, scale: 1, duration: M.durHover, ease: M.easeSoft, overwrite: 'auto' });
+      if (img) gsap.to(img, { scale: 1, duration: M.durHover * 1.6, ease: M.easeSoft, overwrite: 'auto' });
+      card.classList.remove('is-hover');
+    };
+    card.addEventListener('mouseenter', enter);
+    card.addEventListener('mouseleave', leave);
+    card.addEventListener('focusin', enter);
+    card.addEventListener('focusout', leave);
+  }
+
+  /* ---------- Garis progres scroll (tetap jalan saat gerak dikurangi: ini penunjuk posisi, bukan animasi) ---------- */
+  var bar = document.querySelector('.scroll-progress span');
+  if (bar) {
+    gsap.set(bar, { scaleX: 0, transformOrigin: '0 50%' });
+    ScrollTrigger.create({
+      start: 0, end: 'max',
+      onUpdate: function () { var max = ScrollTrigger.maxScroll(window) || 1; gsap.set(bar, { scaleX: Math.min(1, window.scrollY / max) }); },
+      onRefresh: function () { var max = ScrollTrigger.maxScroll(window) || 1; gsap.set(bar, { scaleX: Math.min(1, window.scrollY / max) }); }
+    });
+  }
+
+  var mm = gsap.matchMedia();
+  mm.add({
+    motion: '(prefers-reduced-motion: no-preference)',
+    desktop: '(min-width: 48rem)',
+    hover: '(hover: hover) and (pointer: fine)'
+  }, function (ctx) {
+    var c = ctx.conditions;
+    if (!c.motion) { root.classList.remove('motion'); return; }
+    var dist = c.desktop ? 40 : 24;          /* jarak naik reveal */
+    var depth = c.desktop ? 1 : 0.55;        /* kekuatan parallax */
+
+    /* Hero: urutan masuk sinematik sekali saat halaman dibuka */
+    var hero = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.4 } });
+    hero.fromTo('.giant', { clipPath: 'inset(0 0 100% 0)', yPercent: 30 }, { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 1.3 })
+        .fromTo('.hero-band img', { scale: 1.14 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0)
+        .fromTo('.hero-band', { opacity: 0 }, { opacity: 1, duration: 1.0, ease: 'power1.out' }, 0);
+    /* Intro di bawah foto: masuk saat discroll */
+    gsap.timeline({ scrollTrigger: { trigger: '.hero-intro', start: 'top 80%', once: true }, defaults: { ease: M.ease, duration: M.dur } })
+        .fromTo('.hero h1', { opacity: 0, y: dist }, { opacity: 1, y: 0 })
+        .fromTo('.hero .sub', { opacity: 0, y: dist * 0.6 }, { opacity: 1, y: 0 }, '-=0.75')
+        .fromTo('.hero .actions > *', { opacity: 0, y: dist * 0.5 }, { opacity: 1, y: 0, stagger: M.stagger }, '-=0.75')
+        .fromTo('.facts li', { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, stagger: M.stagger }, '-=0.9');
+
+    /* Reveal umum untuk kepala section dan blok tunggal */
+    gsap.utils.toArray('[data-reveal]').forEach(function (el) { reveal(el, dist); });
+
+    /* Grup dengan stagger */
+    staggerIn(gsap.utils.toArray('#rail-kat > li'), '#rail-kat', 18);
+    staggerIn(gsap.utils.toArray('#rail-prod > li'), '#rail-prod', 14);
+    staggerIn(gsap.utils.toArray('.tiles > li'), '.tiles', 14);
+    staggerIn(gsap.utils.toArray('.stats li'), '.stats', 30);
+    staggerIn(gsap.utils.toArray('.faq-list details'), '.faq-list', 40);
+    staggerIn(gsap.utils.toArray('.foot-cols nav, .foot-contact'), '.foot', 20);
+
+    /* Parallax foto besar */
+    root.classList.add('has-parallax');
+    gsap.utils.toArray('[data-pimg]').forEach(function (box) {
+      var img = box.querySelector('img'); if (!img) return;
+      parallax(img, box, 7 * depth);
+    });
+
+    /* Section Mengapa: foto melebar dari kartu ke layar penuh, zoom keluar, panel masuk bergantian */
+    var whyCard = document.getElementById('why-card');
+    if (whyCard) {
+      var whyImg = whyCard.querySelector('#why-media img');
+      gsap.timeline({ scrollTrigger: { trigger: whyCard, start: 'top bottom', end: 'top top', scrub: M.scrub } })
+          .fromTo(whyCard, { '--p': 0 }, { '--p': 1, ease: 'power2.inOut' }, 0)
+          .fromTo(whyImg, { scale: 1.18 }, { scale: 1, ease: 'none' }, 0);
+      gsap.fromTo(whyImg, { yPercent: -4 * depth }, { yPercent: 4 * depth, ease: 'none',
+        scrollTrigger: { trigger: whyCard, start: 'top bottom', end: 'bottom top', scrub: M.scrub } });
+      gsap.fromTo('.why-panel', { opacity: 0, x: -48 }, {
+        opacity: 1, x: 0, stagger: 0.16, duration: 1.1,
+        scrollTrigger: { trigger: whyCard, start: 'top 40%', once: true }
+      });
+    }
+
+    /* Peta titik: muncul berurutan dari barat ke timur */
+    var dots = gsap.utils.toArray('#map circle');
+    if (dots.length) {
+      gsap.fromTo(dots, { opacity: 0, scale: 0.2, transformOrigin: '50% 50%' }, {
+        opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)',
+        stagger: { each: 0.0012, from: 'start' },
+        scrollTrigger: { trigger: '#map', start: 'top 80%', once: true }
+      });
+    }
+
+    /* Kartu pintar, hanya di perangkat dengan kursor */
+    if (c.hover) {
+      gsap.utils.toArray('.cat').forEach(function (el) { smartCard(el, { img: 'figure img', lift: 6, scale: 1.015, zoom: 1.07 }); });
+      gsap.utils.toArray('.prod').forEach(function (el) { smartCard(el, { img: 'figure img', lift: 6, scale: 1.012, zoom: 1.06 }); });
+      gsap.utils.toArray('.tile').forEach(function (el) { smartCard(el, { img: 'img', lift: 4, scale: 1.01, zoom: 1.05 }); });
+      /* Micro-interaction: tombol utama sedikit tertarik ke kursor */
+      gsap.utils.toArray('.btn').forEach(function (btn) {
+        var xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: M.easeSoft });
+        var yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: M.easeSoft });
+        btn.addEventListener('mousemove', function (e) {
+          var r = btn.getBoundingClientRect();
+          xTo((e.clientX - r.left - r.width / 2) * 0.12);
+          yTo((e.clientY - r.top - r.height / 2) * 0.18);
+        });
+        btn.addEventListener('mouseleave', function () { xTo(0); yTo(0); });
+      });
+    }
+
+    return function () { root.classList.remove('has-parallax'); };
+  });
+
+  /* Hitung ulang posisi setelah font, gambar, dan perubahan tab */
+  window.PanatekMotion = { refresh: function () { ScrollTrigger.refresh(); } };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  window.__motionReady = true;
+})();

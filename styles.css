@@ -266,8 +266,6 @@ figure { margin: 0; }
 .has-parallax [data-pimg] > img { position: absolute; inset: -12% 0 auto 0; width: 100%; height: 124%; object-fit: cover; will-change: transform; }
 
 /* ---------- One reveal, visible without script ---------- */
-.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 75rem) {
@@ -308,7 +306,6 @@ figure { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .cat img, .tile img, .dropdown, .btn, .arrow, .faq-list .plus::after, .menu-btn svg { transition: none; }
 }
 
@@ -347,7 +344,7 @@ body { background: var(--color-paper); }
 .facts span { color: var(--color-on-dark-2); }
 
 /* Bagian berlatar gradasi halus agar tidak flat */
-#kategori, #produk, #penawaran { background: var(--grad-paper); }
+#kategori, #produk { background: var(--grad-paper); }
 #dealer { background: var(--color-paper-2); }
 #brand, #faq, #mengapa, .divisi { background: var(--color-paper-2); }
 
@@ -435,16 +432,13 @@ body { background: var(--color-paper); }
   clip-path: inset(calc((1 - var(--p)) * 56px) calc((1 - var(--p)) * 6%) round calc((1 - var(--p)) * var(--radius-card))); }
 .why-full .photo-card > figure img { position: absolute; inset: -8% 0 auto 0; width: 100%; height: 116%; object-fit: cover; transform-origin: 50% 50%; will-change: transform; }
 .why-full .why-stack { width: min(100%, 560px); margin-left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); padding: var(--space-3xl) 0; }
-.why-anim .why-panel { opacity: 0; transform: translateX(-32px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--n) * 160ms); }
-.why-anim .why-full .photo-card.is-open .why-panel { opacity: 1; transform: none; }
 @media (max-width: 40rem) {
   .why-full .photo-card { min-height: 100svh; padding-top: 0; }
   .why-full .why-stack { margin: 0 var(--gutter); padding: var(--space-2xl) 0; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .why-full .photo-card > figure { clip-path: none; }
-  .why-anim .why-panel { opacity: 1; transform: none; }
-}
+  }
 
 /* ---------- Skala headline (DESIGN.md: display 56-72 / 500-600, section 36-48 / 500-600, kartu 18-22 / 600) ----------
    Hierarki dari ukuran, bukan dari ketebalan: satu langkah berat per level. */
@@ -588,3 +582,73 @@ body { background: var(--color-paper); }
 /* Kata raksasa: 24px atas-bawah di semua ukuran layar */
 .giant { padding-block: var(--pad-s); }
 @media (max-width: 40rem) { .giant { padding-block: var(--pad-s); } }
+
+/* =========================================================
+   Motion (GSAP + ScrollTrigger, lihat motion.js)
+   .motion hanya dipasang bila gerak diizinkan; tanpa skrip atau saat GSAP gagal, semua tampil.
+   ========================================================= */
+.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: calc(var(--z-sticky-nav) + 1); height: 3px; pointer-events: none; }
+.scroll-progress span { display: block; height: 100%; background-color: var(--color-accent); background-image: var(--grad-brand); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+
+/* Sembunyikan sebelum masuk, agar tidak berkedip */
+.motion [data-reveal], .motion #rail-kat > li, .motion #rail-prod > li, .motion .tiles > li, .motion .stats li,
+.motion .faq-list details, .motion .foot-cols nav, .motion .foot-contact, .motion .why-panel,
+.motion .hero h1, .motion .hero .sub, .motion .hero .actions > *, .motion .facts li { opacity: 0; } /* opacity saja: tetap bisa difokus keyboard */
+.motion .giant { clip-path: inset(0 0 100% 0); }
+.motion #map circle { opacity: 0; }
+
+/* GSAP yang mengatur transform; CSS hanya mengatur warna dan bayangan, agar tidak saling tarik */
+.motion .btn { transition-property: background-color, border-color, color, box-shadow; }
+.motion .btn:hover, .motion .btn:active { transform: none; }
+.motion .cat, .motion .prod, .motion .tile { transition: box-shadow var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out); will-change: transform; }
+.motion .cat:hover { transform: none; }
+.motion .cat img, .motion .tile img, .motion .prod figure img { transition: none; will-change: transform; }
+.motion .is-hover { box-shadow: var(--shadow-lift); }
+.motion .prod.is-hover { border-color: var(--color-accent); }
+.motion .tile { overflow: hidden; }
+
+/* ---------- CTA penutup: satu layar penuh, foto + teks + tombol ---------- */
+.final-cta { position: relative; background: var(--color-paper-2); color: var(--color-ink); }
+.fcta-body { color: var(--color-on-dark); }
+.fcta-pin { position: relative; display: flex; align-items: center; min-height: 100svh; overflow: hidden; isolation: isolate; }
+.fcta-media { position: absolute; inset: 0; z-index: 0; margin: 0; overflow: hidden; background: var(--color-dark); color: var(--color-on-dark); }
+.fcta-media img { z-index: 1; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 50% 50%; }
+.fcta-shade { position: absolute; inset: 0; z-index: 2; display: block; pointer-events: none;
+  background: linear-gradient(100deg, var(--color-fcta-a) 0%, var(--color-fcta-a) 22%, var(--color-fcta-b) 58%, var(--color-fcta-c) 100%), linear-gradient(0deg, var(--color-fcta-b) 0%, var(--color-fcta-c) 40%); }
+.fcta-body { position: relative; z-index: 2; padding-block: var(--section-pad); }
+.fcta-title { max-width: 14ch; font-size: clamp(2.75rem, 5.2vw, 5.5rem); line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: var(--color-on-dark); }
+.fcta-title .ln { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.fcta-title .ln > span { display: block; }
+.fcta-sub { margin-top: var(--pad-s); max-width: 42ch; font-size: var(--text-lead); line-height: 1.55; color: var(--color-on-dark-2); }
+.fcta-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--pad-m); }
+.final-cta .btn:focus-visible { opacity: 1 !important; }
+@media (max-width: 40rem) {
+  .fcta-pin { align-items: flex-end; }
+  .fcta-shade { background: linear-gradient(0deg, var(--color-fcta-a) 0%, var(--color-fcta-a) 38%, var(--color-fcta-b) 62%, var(--color-fcta-c) 100%); }
+  .fcta-title { font-size: 2.75rem; }
+  .fcta-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
+/* Disembunyikan sebelum animasi scroll berjalan */
+.motion .fcta-title .ln > span, .motion .fcta-sub, .motion .fcta-actions > * { opacity: 0; }
+
+/* Mobile disamakan dengan desktop */
+@media (max-width: 40rem) {
+  /* Kata raksasa selalu satu baris dan muat penuh: lebar teks = 11,4 x ukuran huruf */
+  .giant { font-size: calc((100vw - 2 * var(--gutter)) / 11.7); }
+  /* Produk unggulan: judul di baris pertama, panah + Minta katalog di baris kedua seperti isi desktop */
+  #produk .sec-head { flex-wrap: wrap; row-gap: var(--space-md); }
+  #produk .sec-head .h2 { flex: 1 0 100%; }
+  #produk .sec-head .tools { width: 100%; justify-content: space-between; }
+  .sec-head .tools > .btn { display: inline-flex; }
+}
+
+/* Logo resmi PT. Panatek Mulya Sejahtera: horizontal di header, vertikal versi putih di footer gelap */
+.wordmark { flex: none; }
+.wordmark img { display: block; height: 44px; width: auto; }
+.foot-logo { display: inline-block; margin-bottom: var(--pad-s); border-radius: 4px; }
+.foot-logo img { display: block; height: 120px; width: auto; }
+.foot-logo:focus-visible { outline: 2px solid var(--color-accent-light); outline-offset: 4px; }
+@media (max-width: 40rem) {
+  .wordmark img { height: 36px; }
+  .foot-logo img { height: 104px; }
+}

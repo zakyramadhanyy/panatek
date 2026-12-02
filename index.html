@@ -8,11 +8,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" type="image/png" href="assets/logo/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=20261202b">
+<script>
+  document.documentElement.classList.add('js');
+  /* Konten disembunyikan sebentar hanya bila animasi akan berjalan; bila GSAP gagal dimuat, tampil lagi setelah 4 detik */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('motion');
+    setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.remove('motion'); }, 4000);
+  }
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
@@ -32,7 +42,7 @@
   </div>
   <div class="mainbar">
     <div class="container">
-      <a class="wordmark" href="#top" aria-label="Panatek, kembali ke atas">PANATEK</a>
+      <a class="wordmark" href="#top" aria-label="PT. Panatek Mulya Sejahtera, kembali ke atas"><img src="assets/logo/panatek-horizontal.png" width="559" height="144" alt=""></a>
       <ul class="nav">
         <li>
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="dd-divisi">Divisi
@@ -43,7 +53,7 @@
             <a href="#divisi" data-div="1">Aksesoris bangunan</a>
           </div>
         </li>
-        <li><a href="#kategori">Kategori</a></li>
+        <li hidden><a href="#kategori">Kategori</a></li>
         <li><a href="#brand">Brand</a></li>
         <li><a href="#produk">Produk</a></li>
       </ul>
@@ -60,7 +70,7 @@
   </div>
   <nav class="mobile-panel" id="mobile-panel" aria-label="Menu mobile">
     <a href="#divisi">Divisi bisnis</a>
-    <a href="#kategori">Kategori</a>
+    <a href="#kategori" hidden>Kategori</a>
     <a href="#brand">Brand</a>
     <a href="#produk">Produk</a>
     <a href="#dealer">Dealer &amp; service center</a>
@@ -100,7 +110,7 @@
   </section>
 
   <!-- Kategori (Explore by Category) -->
-  <section class="sec" id="kategori" aria-labelledby="kat-title">
+  <section class="sec" id="kategori" aria-labelledby="kat-title" hidden>
     <div class="container">
       <div class="sec-head" data-reveal>
         <h2 class="h2" id="kat-title">Jelajahi per kategori</h2>
@@ -109,7 +119,7 @@
           <button class="arrow" type="button" data-dir="1" aria-label="Kategori berikutnya"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
         </div>
       </div>
-      <ul class="rail rail-bleed" id="rail-kat" tabindex="0" aria-label="Kategori produk" data-reveal style="--i:1">
+      <ul class="rail rail-bleed" id="rail-kat" tabindex="0" aria-label="Kategori produk">
           <li><a class="cat" href="#produk" data-find="Mesin las"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/GMAW.welding.af.ncs.jpg/960px-GMAW.welding.af.ncs.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/GMAW.welding.af.ncs.jpg/960px-GMAW.welding.af.ncs.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/GMAW.welding.af.ncs.jpg/1280px-GMAW.welding.af.ncs.jpg 1280w" sizes="(min-width: 75rem) 22vw, 70vw" width="1960" height="2213" alt="Juru las mengelas MIG dengan percikan api" loading="lazy"></figure><h3>Mesin las</h3><p class="note">Peralatan teknik</p></a></li>
           <li><a class="cat" href="#produk" data-find="Gerinda dan alat potong"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Shower_of_Sparks.jpg/960px-Shower_of_Sparks.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Shower_of_Sparks.jpg/960px-Shower_of_Sparks.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Shower_of_Sparks.jpg/1280px-Shower_of_Sparks.jpg 1280w" sizes="(min-width: 75rem) 22vw, 70vw" width="3056" height="3056" alt="Gerinda memotong besi, percikan api menyebar" loading="lazy"></figure><h3>Gerinda dan alat potong</h3><p class="note">Peralatan teknik</p></a></li>
           <li><a class="cat" href="#produk" data-find="Perkakas tangan"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg/1280px-Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg/960px-Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg/1280px-Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg/1920px-Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg 1920w" sizes="(min-width: 75rem) 22vw, 70vw" width="6016" height="4016" alt="Tang, kunci, dan obeng tergantung di papan perkakas bengkel" loading="lazy"></figure><h3>Perkakas tangan</h3><p class="note">Peralatan teknik</p></a></li>
@@ -193,7 +203,7 @@
           <a class="btn btn--outline btn--sm" href="https://wa.me/?text=Halo%20Panatek%2C%20saya%20ingin%20meminta%20katalog%20lengkap." data-wa="Halo Panatek, saya ingin meminta katalog lengkap.">Minta katalog</a>
         </div>
       </div>
-      <ul class="rail rail-bleed" id="rail-prod" tabindex="0" aria-label="Produk unggulan" data-reveal style="--i:1">
+      <ul class="rail rail-bleed" id="rail-prod" tabindex="0" aria-label="Produk unggulan">
           <li class="prod" data-div="teknik"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Mig_wielder.jpg/960px-Mig_wielder.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Mig_wielder.jpg/960px-Mig_wielder.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Mig_wielder.jpg/1280px-Mig_wielder.jpg 1280w" sizes="(min-width: 75rem) 22vw, 70vw" width="3090" height="2048" alt="Mesin las MIG di bilik las bengkel" loading="lazy"></figure><div class="body"><h3>Mesin las MIG</h3><p>Untuk bengkel fabrikasi dan produksi. Tim kami bantu memilih kapasitas yang sesuai.</p><a class="btn btn--outline btn--sm" href="https://wa.me/?text=Halo%20Panatek%2C%20saya%20ingin%20tanya%20harga%20mesin%20las%20mig." data-wa="Halo Panatek, saya ingin tanya harga mesin las mig.">Tanya harga</a></div></li>
           <li class="prod" data-div="teknik"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Haltern_am_See%2C_Sythen%2C_Werkzeughalle_der_Quarzwerke_--_2015_--_01117.jpg/960px-Haltern_am_See%2C_Sythen%2C_Werkzeughalle_der_Quarzwerke_--_2015_--_01117.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Haltern_am_See%2C_Sythen%2C_Werkzeughalle_der_Quarzwerke_--_2015_--_01117.jpg/960px-Haltern_am_See%2C_Sythen%2C_Werkzeughalle_der_Quarzwerke_--_2015_--_01117.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Haltern_am_See%2C_Sythen%2C_Werkzeughalle_der_Quarzwerke_--_2015_--_01117.jpg/1280px-Haltern_am_See%2C_Sythen%2C_Werkzeughalle_der_Quarzwerke_--_2015_--_01117.jpg 1280w" sizes="(min-width: 75rem) 22vw, 70vw" width="4420" height="2915" alt="Batu gerinda tergantung pada rel baja" loading="lazy"></figure><div class="body"><h3>Batu gerinda dan potong</h3><p>Batu gerinda dan cutting wheel untuk besi dan stainless, tersedia dalam beberapa ukuran.</p><a class="btn btn--outline btn--sm" href="https://wa.me/?text=Halo%20Panatek%2C%20saya%20ingin%20tanya%20harga%20batu%20gerinda%20dan%20potong." data-wa="Halo Panatek, saya ingin tanya harga batu gerinda dan potong.">Tanya harga</a></div></li>
           <li class="prod" data-div="teknik"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/DIY_means_choosing_the_right_tool_for_the_purpose_-_a_watchmaker%27s_nightmare.jpg/960px-DIY_means_choosing_the_right_tool_for_the_purpose_-_a_watchmaker%27s_nightmare.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/DIY_means_choosing_the_right_tool_for_the_purpose_-_a_watchmaker%27s_nightmare.jpg/960px-DIY_means_choosing_the_right_tool_for_the_purpose_-_a_watchmaker%27s_nightmare.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/DIY_means_choosing_the_right_tool_for_the_purpose_-_a_watchmaker%27s_nightmare.jpg/1280px-DIY_means_choosing_the_right_tool_for_the_purpose_-_a_watchmaker%27s_nightmare.jpg 1280w" sizes="(min-width: 75rem) 22vw, 70vw" width="9504" height="6336" alt="Palu, tang, kunci pas, dan obeng tersusun melingkar" loading="lazy"></figure><div class="body"><h3>Set perkakas tangan</h3><p>Palu, tang, kunci, dan obeng untuk bengkel maupun proyek.</p><a class="btn btn--outline btn--sm" href="https://wa.me/?text=Halo%20Panatek%2C%20saya%20ingin%20tanya%20harga%20set%20perkakas%20tangan." data-wa="Halo Panatek, saya ingin tanya harga set perkakas tangan.">Tanya harga</a></div></li>
@@ -244,7 +254,7 @@
   <!-- 7. Dealer & service center (Product Selector) -->
   <section class="sec" id="dealer" aria-labelledby="dealer-title">
     <div class="container selector">
-      <div class="map-card" data-reveal>
+      <div class="map-card">
         <svg id="map" viewBox="0 0 46 17" role="img" aria-label="Peta Indonesia, area jaringan dealer dan service center Panatek"></svg>
       </div>
       <div data-reveal style="--i:1">
@@ -266,7 +276,7 @@
       <h2 class="h2" id="artikel-title">Artikel terbaru</h2>
       <p>Panduan memilih dan merawat peralatan. Judul contoh, ganti dengan artikel asli.</p>
     </div>
-    <ul class="tiles" tabindex="0" aria-label="Artikel terbaru, geser untuk melihat semua" data-reveal style="--i:1">
+    <ul class="tiles" tabindex="0" aria-label="Artikel terbaru, geser untuk melihat semua">
       <li class="tile"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/GMAW.welding.af.ncs.jpg/960px-GMAW.welding.af.ncs.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/GMAW.welding.af.ncs.jpg/960px-GMAW.welding.af.ncs.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/GMAW.welding.af.ncs.jpg/1280px-GMAW.welding.af.ncs.jpg 1280w" sizes="(min-width: 75rem) 33vw, 100vw" width="1960" height="2213" alt="Juru las mengelas MIG dengan percikan api" loading="lazy"><div class="cap"><h3>Memilih mesin las untuk bengkel kecil</h3><span class="soon">Segera terbit</span></div></li>
       <li class="tile"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Assortment_of_rusty_pipes_1.jpg/1280px-Assortment_of_rusty_pipes_1.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Assortment_of_rusty_pipes_1.jpg/960px-Assortment_of_rusty_pipes_1.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Assortment_of_rusty_pipes_1.jpg/1280px-Assortment_of_rusty_pipes_1.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Assortment_of_rusty_pipes_1.jpg/1920px-Assortment_of_rusty_pipes_1.jpg 1920w" sizes="(min-width: 75rem) 33vw, 100vw" width="5311" height="3276" alt="Tumpukan pipa baja di halaman gudang" loading="lazy"><div class="cap"><h3>Merawat mesin las agar awet</h3><span class="soon">Segera terbit</span></div></li>
       <li class="tile"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Residential_construction_fall_arrest_%289256408986%29.jpg/960px-Residential_construction_fall_arrest_%289256408986%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Residential_construction_fall_arrest_%289256408986%29.jpg/960px-Residential_construction_fall_arrest_%289256408986%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Residential_construction_fall_arrest_%289256408986%29.jpg/1280px-Residential_construction_fall_arrest_%289256408986%29.jpg 1280w" sizes="(min-width: 75rem) 33vw, 100vw" width="2736" height="3648" alt="Pekerja naik tangga di rangka dinding kayu" loading="lazy"><div class="cap"><h3>Memilih aksesoris pintu untuk proyek perumahan</h3><span class="soon">Segera terbit</span></div></li>
@@ -277,45 +287,30 @@
   <section class="sec" id="faq" aria-labelledby="faq-title">
     <div class="container faq-grid">
       <h2 class="h2" id="faq-title" data-reveal>Pertanyaan yang sering ditanyakan</h2>
-      <div class="faq-list" data-reveal style="--i:1">
+      <div class="faq-list">
         <details open><summary>Di mana saya bisa membeli produk Panatek?<span class="plus" aria-hidden="true"></span></summary><p>Lewat 160+ dealer se-Indonesia, atau langsung ke tim kami lewat WhatsApp.</p></details>
         <details><summary>Apakah ada layanan servis?<span class="plus" aria-hidden="true"></span></summary><p>Ada. Panatek memiliki service center di 6 kota untuk perbaikan dan perawatan produk.</p></details>
         <details><summary>Bagaimana pesanan dikirim?<span class="plus" aria-hidden="true"></span></summary><p>Pesanan diantar dengan 12 armada pengiriman Panatek ke dealer maupun lokasi proyek.</p></details>
-        <details><summary>Bagaimana cara meminta penawaran harga?<span class="plus" aria-hidden="true"></span></summary><p>Isi form di bawah, pesannya tersusun otomatis di WhatsApp.</p></details>
+        <details><summary>Bagaimana cara meminta penawaran harga?<span class="plus" aria-hidden="true"></span></summary><p>Tekan tombol Minta Penawaran, lalu ceritakan kebutuhan Anda lewat WhatsApp.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- 10. CTA minta penawaran (True Blue Warranty) -->
-  <section class="sec" id="penawaran" aria-labelledby="cta-title">
-    <div class="container quote-split">
-      <div data-reveal>
-        <h2 class="h2" id="cta-title">Minta penawaran harga</h2>
-        <p class="lede">Ceritakan kebutuhan Anda. Tim penjualan membalas lewat WhatsApp.</p>
-        <form id="quote" novalidate>
-          <div class="two">
-            <div class="field"><label for="f-name">Nama</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
-            <div class="field"><label for="f-city">Kota</label><input id="f-city" name="city" autocomplete="address-level2" required aria-describedby="e-city"><p class="err" id="e-city"></p></div>
-          </div>
-          <div class="two">
-            <div class="field"><label for="f-company">Perusahaan atau toko</label><input id="f-company" name="company" autocomplete="organization"></div>
-            <div class="field"><label for="f-div">Kebutuhan</label>
-              <select id="f-div" name="division" required aria-describedby="e-div">
-                <option value="">Pilih kebutuhan</option>
-                <option>Peralatan teknik</option>
-                <option>Aksesoris bangunan</option>
-                <option>Servis dan suku cadang</option>
-                <option>Menjadi dealer</option>
-              </select><p class="err" id="e-div"></p></div>
-          </div>
-          <div class="field"><label for="f-msg">Produk dan jumlah</label><textarea id="f-msg" name="message" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p></div>
-          <div class="form-foot">
-            <button class="btn" type="submit"><svg aria-hidden="true"><use href="#i-chat"/></svg>Kirim lewat WhatsApp</button>
-            <p class="form-status" id="status" aria-live="polite"></p>
-          </div>
-        </form>
+  <!-- 10. CTA penutup: satu layar, foto + teks + tombol -->
+  <section class="final-cta dark" id="penawaran" aria-labelledby="cta-title">
+    <div class="fcta-pin">
+      <figure class="fcta-media" data-slot="penawaran" data-alt="Foto tim, gudang, atau produk Panatek">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Making_sparks_for_parts_%288625882%29.jpg/1920px-Making_sparks_for_parts_%288625882%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Making_sparks_for_parts_%288625882%29.jpg/1280px-Making_sparks_for_parts_%288625882%29.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Making_sparks_for_parts_%288625882%29.jpg/1920px-Making_sparks_for_parts_%288625882%29.jpg 1920w" sizes="100vw" width="8256" height="5504" alt="Helm las dan sarung tangan las di meja kerja bengkel" loading="lazy">
+        <span class="fcta-shade" data-keep aria-hidden="true"></span>
+      </figure>
+      <div class="container fcta-body">
+        <h2 class="fcta-title" id="cta-title"><span class="ln"><span>Siap memulai</span></span> <span class="ln"><span>proyek Anda?</span></span></h2>
+        <p class="fcta-sub">Ceritakan kebutuhan Anda. Tim penjualan Panatek membalas lewat WhatsApp.</p>
+        <div class="fcta-actions">
+          <a class="btn" href="https://wa.me/?text=Halo%20Panatek%2C%20saya%20minta%20penawaran%20harga." data-wa="Halo Panatek, saya minta penawaran harga."><svg aria-hidden="true"><use href="#i-chat"/></svg>Minta Penawaran</a>
+          <a class="btn btn--outline" href="#dealer">Cari dealer terdekat</a>
+        </div>
       </div>
-      <figure class="quote-photo" data-pimg="0.12" data-slot="penawaran" data-alt="Foto tim penjualan Panatek" data-reveal style="--i:1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Warehouse-plastic_industry2.jpg/1280px-Warehouse-plastic_industry2.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Warehouse-plastic_industry2.jpg/960px-Warehouse-plastic_industry2.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Warehouse-plastic_industry2.jpg/1280px-Warehouse-plastic_industry2.jpg 1280w" sizes="(min-width: 75rem) 45vw, 100vw" width="2592" height="1944" alt="Lantai gudang dengan rak dan pembatas kuning" loading="lazy"></figure>
     </div>
   </section>
 </main>
@@ -324,19 +319,20 @@
   <div class="container">
     <div class="foot-grid">
       <div class="foot-contact">
+        <a class="foot-logo" href="#top" aria-label="PT. Panatek Mulya Sejahtera, kembali ke atas"><img src="assets/logo/panatek-vertical-white.png" width="369" height="360" alt="" loading="lazy"></a>
         <h2>Hubungi kami</h2>
         <p>Supplier peralatan teknik dan aksesoris bangunan sejak 1978.</p>
         <a class="btn btn--sm" href="https://wa.me/?text=Halo%20Panatek%2C%20saya%20ingin%20bertanya." data-wa="Halo Panatek, saya ingin bertanya."><svg aria-hidden="true"><use href="#i-chat"/></svg>Chat WhatsApp</a>
       </div>
       <div class="foot-cols">
-        <nav aria-label="Produk"><h2>Produk</h2><ul><li><a href="#kategori">Kategori</a></li><li><a href="#produk">Produk unggulan</a></li><li><a href="#brand">Brand</a></li></ul></nav>
+        <nav aria-label="Produk"><h2>Produk</h2><ul><li hidden><a href="#kategori">Kategori</a></li><li><a href="#produk">Produk unggulan</a></li><li><a href="#brand">Brand</a></li></ul></nav>
         <nav aria-label="Divisi"><h2>Divisi</h2><ul><li><a href="#divisi" data-div="0">Peralatan teknik</a></li><li><a href="#divisi" data-div="1">Aksesoris bangunan</a></li></ul></nav>
         <nav aria-label="Dukungan"><h2>Dukungan</h2><ul><li><a href="#dealer">Dealer &amp; service center</a></li><li><a href="#faq">FAQ</a></li><li><a href="#penawaran">Minta penawaran</a></li></ul></nav>
         <nav aria-label="Perusahaan"><h2>Perusahaan</h2><ul><li><a href="#mengapa">Mengapa Panatek</a></li><li><a href="#artikel">Artikel</a></li></ul></nav>
       </div>
     </div>
     <div class="foot-base">
-      <p>© 2026 Panatek</p>
+      <p>© 2026 PT. Panatek Mulya Sejahtera</p>
       <p data-credits hidden>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Construction_workers_in_Mexico.jpg">Tomascastelazo</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg">Reinhold Möller Ermell</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar_up_close.jpg">W.carter</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Assortment_of_rusty_pipes_1.jpg">W.carter</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Sythen,_Werkzeughalle_der_Quarzwerke_--_2015_--_01117.jpg">Dietmar Rabich</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:DIY_means_choosing_the_right_tool_for_the_purpose_-_a_watchmaker%27s_nightmare.jpg">Franz van Duns</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:GMAW.welding.af.ncs.jpg">William M. Plate Jr.</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Shower_of_Sparks.jpg">Colowokanga</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Mig_wielder.jpg">Luke Haggart</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Hinge_on_blue_dumpster.jpg">W.carter</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Wasserhahn.jpg">Matthew Bowden</a> (attribution), <a href="https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Christiansborg_--_2017_--_1485.jpg">Dietmar Rabich</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Steel_iron_construction_worker_-_8338.jpg">Jorge Royan</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Making_sparks_for_parts_(8625882).jpg">U.S. Air Force</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Welder_at_work_(Unsplash).jpg">Chetan Menaria</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg">Axisadman</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Warehouse-plastic_industry2.jpg">Cjp24</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Residential_construction_fall_prevention_(9253627281).jpg">NIOSH</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Residential_construction_fall_arrest_(9256408986).jpg">NIOSH</a> (public domain), Wikimedia Commons.</p>
     </div>
   </div>
@@ -374,21 +370,6 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { i.addEventListener
   document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDd(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ddBtn.getAttribute('aria-expanded') === 'true') { setDd(false); ddBtn.focus(); } });
 
-  /* Parallax: foto bergerak lebih lambat dari halaman, hanya transform */
-  var pImgs = [], ticking = false;
-  function parallax() {
-    ticking = false;
-    var vh = window.innerHeight;
-    pImgs.forEach(function (p) {
-      var r = p.box.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200 || !r.height) return;
-      var max = Math.max(0, (p.img.offsetHeight - r.height) / 2);
-      var y = Math.max(-max, Math.min(max, -((r.top + r.height / 2) - vh / 2) * p.k));
-      p.img.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
-    });
-  }
-  function requestParallax() { if (!reduce && !ticking) { ticking = true; requestAnimationFrame(parallax); } }
-
   /* Tab divisi */
   var tabs = [document.getElementById('tab-teknik'), document.getElementById('tab-bangunan')];
   var photos = [document.getElementById('photo-teknik'), document.getElementById('photo-bangunan')];
@@ -400,7 +381,7 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { i.addEventListener
       photos[k].hidden = !on;
     });
     if (focus) tabs[i].focus();
-    requestParallax();
+    if (window.PanatekMotion) window.PanatekMotion.refresh();
   }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { selectDiv(i); });
@@ -422,7 +403,7 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { i.addEventListener
   /* Pencarian dan sorotan produk */
   function findProduct(q) {
     q = q.trim().toLowerCase(); if (!q) return false;
-    var hit = [].find.call(document.querySelectorAll('.prod, .cat'), function (el) { return el.textContent.toLowerCase().indexOf(q) > -1; });
+    var hit = [].find.call(document.querySelectorAll('.prod, .cat'), function (el) { return el.offsetParent && el.textContent.toLowerCase().indexOf(q) > -1; });
     if (!hit) return false;
     var item = hit.closest('li') || hit, rail = hit.closest('.rail');
     item.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center', inline: 'nearest' });
@@ -493,63 +474,11 @@ document.querySelectorAll('[data-slot] img').forEach((i) => { i.addEventListener
   }
   svg.appendChild(frag);
 
-  /* Form penawaran: validasi lalu susun pesan WhatsApp */
-  var form = document.getElementById('quote'), status = document.getElementById('status');
-  var rules = [['f-name', 'e-name', 'Isi nama Anda.'], ['f-city', 'e-city', 'Isi kota Anda agar kami arahkan ke dealer terdekat.'], ['f-div', 'e-div', 'Pilih satu kebutuhan.'], ['f-msg', 'e-msg', 'Tulis produk dan jumlah yang dibutuhkan.']];
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var bad = null;
-    rules.forEach(function (r) {
-      var el = document.getElementById(r[0]), m = el.value.trim() ? '' : r[2];
-      document.getElementById(r[1]).textContent = m;
-      el.setAttribute('aria-invalid', m ? 'true' : 'false');
-      if (m && !bad) bad = el;
-    });
-    status.classList.remove('ok');
-    if (bad) { status.textContent = 'Lengkapi kolom yang ditandai.'; bad.focus(); return; }
-    var g = function (id) { return document.getElementById(id).value.trim(); };
-    var text = 'Halo Panatek, saya minta penawaran.\nNama: ' + g('f-name') + '\nKota: ' + g('f-city') + (g('f-company') ? '\nPerusahaan/toko: ' + g('f-company') : '') + '\nKebutuhan: ' + g('f-div') + '\nProduk dan jumlah: ' + g('f-msg');
-    window.open(waLink(text), '_blank', 'noopener');
-    status.textContent = 'Pesan sudah disusun di WhatsApp. Tekan kirim di sana untuk meneruskan ke tim kami.';
-    status.classList.add('ok');
-  });
 
-  if (!reduce) {
-    pImgs = [].map.call(document.querySelectorAll('[data-pimg]'), function (box) { return { box: box, img: box.querySelector('img'), k: parseFloat(box.dataset.pimg) }; }).filter(function (p) { return p.img; });
-    document.documentElement.classList.add('has-parallax');
-    window.addEventListener('scroll', requestParallax, { passive: true });
-    window.addEventListener('resize', requestParallax);
-    requestParallax();
-  }
-
-  /* Section Mengapa: foto melebar dari kartu ke layar penuh dan zoom-out mengikuti scroll; panel masuk bergantian */
-  var whyCard = document.getElementById('why-card'), whyMedia = document.getElementById('why-media');
-  function whyScene() {
-    var r = whyCard.getBoundingClientRect(), vh = window.innerHeight;
-    if (r.bottom < 0 || r.top > vh) return;
-    var p = Math.max(0, Math.min(1, (vh - r.top) / vh));      /* 0 saat section baru masuk dari bawah, 1 saat menutupi layar */
-    var e = p * p * (3 - 2 * p);
-    whyCard.style.setProperty('--p', e.toFixed(3));
-    if (p > 0.55) whyCard.classList.add('is-open');
-    var img = whyMedia.querySelector('img');
-    if (img) {
-      var drift = ((r.top + r.height / 2) - vh / 2) * -0.12;
-      img.style.transform = 'translate3d(0,' + drift.toFixed(1) + 'px,0) scale(' + (1 + (1 - e) * 0.18).toFixed(3) + ')';
-    }
-  }
-  if (!reduce && whyCard) {
-    document.documentElement.classList.add('why-anim');
-    window.addEventListener('scroll', function () { requestAnimationFrame(whyScene); }, { passive: true });
-    window.addEventListener('resize', whyScene);
-    whyScene();
-  }
-
-  /* Satu reveal */
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (en) {
-    en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } });
-  }, { threshold: 0.1 }) : null;
-  document.querySelectorAll('[data-reveal]').forEach(function (el) { io ? io.observe(el) : el.classList.add('is-in'); });
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="motion.js?v=20261202"></script>
 </body>
 </html>
