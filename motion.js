@@ -49,7 +49,7 @@
 
   /* Kartu pintar: angkat, skala tipis, zoom gambar. Kembali mulus saat kursor keluar */
   function smartCard(card, opts) {
-    var img = card.querySelector(opts.img);
+    var img = opts.img ? card.querySelector(opts.img) : null;
     var enter = function () {
       gsap.to(card, { y: -opts.lift, scale: opts.scale, duration: M.durHover, ease: M.easeSoft, overwrite: 'auto' });
       if (img) gsap.to(img, { scale: opts.zoom, duration: M.durHover * 1.6, ease: M.easeSoft, overwrite: 'auto' });
@@ -88,17 +88,29 @@
     var dist = c.desktop ? 40 : 24;          /* jarak naik reveal */
     var depth = c.desktop ? 1 : 0.55;        /* kekuatan parallax */
 
-    /* Hero: urutan masuk sinematik sekali saat halaman dibuka */
-    var hero = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.4 } });
-    hero.fromTo('.giant', { clipPath: 'inset(0 0 100% 0)', yPercent: 30 }, { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 1.3 })
-        .fromTo('.hero-band img', { scale: 1.14 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0)
-        .fromTo('.hero-band', { opacity: 0 }, { opacity: 1, duration: 1.0, ease: 'power1.out' }, 0);
-    /* Intro di bawah foto: masuk saat discroll */
-    gsap.timeline({ scrollTrigger: { trigger: '.hero-intro', start: 'top 80%', once: true }, defaults: { ease: M.ease, duration: M.dur } })
-        .fromTo('.hero h1', { opacity: 0, y: dist }, { opacity: 1, y: 0 })
-        .fromTo('.hero .sub', { opacity: 0, y: dist * 0.6 }, { opacity: 1, y: 0 }, '-=0.75')
-        .fromTo('.hero .actions > *', { opacity: 0, y: dist * 0.5 }, { opacity: 1, y: 0, stagger: M.stagger }, '-=0.75')
-        .fromTo('.facts li', { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, stagger: M.stagger }, '-=0.9');
+    /* Hero beranda: urutan masuk sinematik sekali saat halaman dibuka */
+    if (document.querySelector('.giant')) {
+      var hero = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.4 } });
+      hero.fromTo('.giant', { clipPath: 'inset(0 0 100% 0)', yPercent: 30 }, { clipPath: 'inset(0 0 0% 0)', yPercent: 0, duration: 1.3 })
+          .fromTo('.hero-band img', { scale: 1.14 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0)
+          .fromTo('.hero-band', { opacity: 0 }, { opacity: 1, duration: 1.0, ease: 'power1.out' }, 0);
+    }
+    /* Intro di bawah foto beranda: masuk saat discroll */
+    if (document.querySelector('.hero-intro')) {
+      gsap.timeline({ scrollTrigger: { trigger: '.hero-intro', start: 'top 80%', once: true }, defaults: { ease: M.ease, duration: M.dur } })
+          .fromTo('.hero h1', { opacity: 0, y: dist }, { opacity: 1, y: 0 })
+          .fromTo('.hero .sub', { opacity: 0, y: dist * 0.6 }, { opacity: 1, y: 0 }, '-=0.75')
+          .fromTo('.hero .actions > *', { opacity: 0, y: dist * 0.5 }, { opacity: 1, y: 0, stagger: M.stagger }, '-=0.75')
+          .fromTo('.facts li', { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, stagger: M.stagger }, '-=0.9');
+    }
+
+    /* Kepala halaman dalam: jejak, judul, kalimat, tombol masuk berurutan saat halaman dibuka */
+    var headParts = gsap.utils.toArray('.page-head .crumbs, .page-head .page-title, .page-head .lede, .page-head .actions, .page-head .answer, .pd-media');
+    if (headParts.length) {
+      gsap.fromTo(headParts, { opacity: 0, y: dist * 0.8 }, { opacity: 1, y: 0, stagger: M.stagger, duration: 1.1, ease: 'expo.out', clearProps: 'transform' });
+    }
+    var pband = document.querySelector('.page-band img');
+    if (pband) gsap.fromTo(pband, { scale: 1.12 }, { scale: 1, duration: 2, ease: 'power2.out' });
 
     /* Reveal umum untuk kepala section dan blok tunggal */
     gsap.utils.toArray('[data-reveal]').forEach(function (el) { reveal(el, dist); });
@@ -108,7 +120,9 @@
     staggerIn(gsap.utils.toArray('#rail-prod > li'), '#rail-prod', 14);
     staggerIn(gsap.utils.toArray('.tiles > li'), '.tiles', 14);
     staggerIn(gsap.utils.toArray('.stats li'), '.stats', 30);
-    staggerIn(gsap.utils.toArray('.faq-list details'), '.faq-list', 40);
+    gsap.utils.toArray('.faq-list').forEach(function (l) { staggerIn(l.querySelectorAll('details'), l, 40); });
+    /* Grup halaman dalam: setiap [data-stagger] memunculkan anaknya berurutan */
+    gsap.utils.toArray('[data-stagger]').forEach(function (g) { staggerIn(gsap.utils.toArray(g.children), g, 14); });
 
     /* Parallax foto besar */
     root.classList.add('has-parallax');
@@ -147,7 +161,7 @@
     var fcta = document.querySelector('.fcta-pin');
     if (fcta) {
       var fImg = fcta.querySelector('.fcta-media img');
-      gsap.fromTo('.fcta-media', { clipPath: 'inset(8% 6% round 24px)' }, { clipPath: 'inset(0% 0% round 0px)', ease: 'none',
+      gsap.fromTo('.fcta-media', { clipPath: 'inset(8% 6% round 8px)' }, { clipPath: 'inset(0% 0% round 0px)', ease: 'none',
         scrollTrigger: { trigger: '.final-cta', start: 'top bottom', end: 'top top', scrub: M.scrub } });
       var ftl = gsap.timeline({
         defaults: { ease: 'power2.out' },
@@ -164,22 +178,12 @@
     /* Footer dibuat setelah pin agar posisinya dihitung sesudah ruang pin */
     staggerIn(gsap.utils.toArray('.foot-cols nav, .foot-contact'), '.foot', 20);
 
-    /* Kartu pintar, hanya di perangkat dengan kursor */
+    /* Kartu: hanya foto yang sedikit membesar saat hover, kartu tidak terangkat */
     if (c.hover) {
-      gsap.utils.toArray('.cat').forEach(function (el) { smartCard(el, { img: 'figure img', lift: 6, scale: 1.015, zoom: 1.07 }); });
-      gsap.utils.toArray('.prod').forEach(function (el) { smartCard(el, { img: 'figure img', lift: 6, scale: 1.012, zoom: 1.06 }); });
-      gsap.utils.toArray('.tile').forEach(function (el) { smartCard(el, { img: 'img', lift: 4, scale: 1.01, zoom: 1.05 }); });
-      /* Micro-interaction: tombol utama sedikit tertarik ke kursor */
-      gsap.utils.toArray('.btn').forEach(function (btn) {
-        var xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: M.easeSoft });
-        var yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: M.easeSoft });
-        btn.addEventListener('mousemove', function (e) {
-          var r = btn.getBoundingClientRect();
-          xTo((e.clientX - r.left - r.width / 2) * 0.12);
-          yTo((e.clientY - r.top - r.height / 2) * 0.18);
-        });
-        btn.addEventListener('mouseleave', function () { xTo(0); yTo(0); });
-      });
+      gsap.utils.toArray('.cat').forEach(function (el) { smartCard(el, { img: 'figure img', lift: 0, scale: 1, zoom: 1.04 }); });
+      gsap.utils.toArray('.prod').forEach(function (el) { smartCard(el, { img: 'figure img', lift: 0, scale: 1, zoom: 1.04 }); });
+      gsap.utils.toArray('.tile, .acard').forEach(function (el) { smartCard(el, { img: 'img', lift: 0, scale: 1, zoom: 1.04 }); });
+      gsap.utils.toArray('.brand-tile').forEach(function (el) { smartCard(el, { img: null, lift: 0, scale: 1, zoom: 1 }); });
     }
 
     return function () { root.classList.remove('has-parallax'); };
