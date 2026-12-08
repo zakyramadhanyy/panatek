@@ -81,6 +81,7 @@
   mm.add({
     motion: '(prefers-reduced-motion: no-preference)',
     desktop: '(min-width: 48rem)',
+    wide: '(min-width: 64.0625rem)',
     hover: '(hover: hover) and (pointer: fine)'
   }, function (ctx) {
     var c = ctx.conditions;
@@ -105,7 +106,7 @@
     }
 
     /* Kepala halaman dalam: jejak, judul, kalimat, tombol masuk berurutan saat halaman dibuka */
-    var headParts = gsap.utils.toArray('.page-head .crumbs, .page-head .page-title, .page-head .lede, .page-head .actions, .page-head .answer, .pd-media');
+    var headParts = gsap.utils.toArray('.page-head .crumbs, .page-head .page-title, .page-head .lede, .page-head .actions, .pd-media');
     if (headParts.length) {
       gsap.fromTo(headParts, { opacity: 0, y: dist * 0.8 }, { opacity: 1, y: 0, stagger: M.stagger, duration: 1.1, ease: 'expo.out', clearProps: 'transform' });
     }
@@ -123,6 +124,17 @@
     gsap.utils.toArray('.faq-list').forEach(function (l) { staggerIn(l.querySelectorAll('details'), l, 40); });
     /* Grup halaman dalam: setiap [data-stagger] memunculkan anaknya berurutan */
     gsap.utils.toArray('[data-stagger]').forEach(function (g) { staggerIn(gsap.utils.toArray(g.children), g, 14); });
+
+    /* Panduan memilih mesin las: tab kebutuhan muncul, lalu foto rekomendasi pertama terbuka dari bawah */
+    var chooserEl = document.querySelector('[data-chooser]');
+    if (chooserEl) {
+      var firstPanel = chooserEl.querySelector('.chooser-panel:not([hidden])');
+      gsap.timeline({ scrollTrigger: { trigger: chooserEl, start: M.start, once: true } })
+        .fromTo(chooserEl.querySelectorAll('.chooser-tabs button'), { opacity: 0, y: dist * 0.5 }, { opacity: 1, y: 0, stagger: M.stagger, duration: 0.8, clearProps: 'transform,opacity' })
+        .fromTo(firstPanel.querySelector('.chooser-media'), { clipPath: 'inset(100% 0% 0% 0% round 8px)' }, { clipPath: 'inset(0% 0% 0% 0% round 8px)', duration: 1.2, ease: 'expo.out' }, 0.15)
+        .fromTo(firstPanel.querySelector('.chooser-media img'), { scale: 1.15 }, { scale: 1, duration: 1.6, ease: 'expo.out' }, 0.15)
+        .fromTo(firstPanel.querySelectorAll('.chooser-body > *'), { opacity: 0, y: dist * 0.6 }, { opacity: 1, y: 0, stagger: 0.07, duration: 0.9, clearProps: 'transform,opacity' }, 0.35);
+    }
 
     /* Parallax foto besar */
     root.classList.add('has-parallax');
@@ -156,6 +168,33 @@
       });
     }
 
+
+    /* Section satu layar yang dipin (Pengiriman di Dealer, Kontribusi di Tentang Kami).
+       Foto membuka dari kartu ke setengah layar penuh, lalu isi kanan menyala berurutan */
+    var headH = function () { var m = document.querySelector('.mainbar'); return m ? m.offsetHeight : 0; };
+    gsap.utils.toArray('.ship-pin').forEach(function (ship) {
+      if (!c.wide) {
+        staggerIn(gsap.utils.toArray(ship.querySelectorAll('.ship-body > *')), ship.querySelector('.ship-body'), 20);
+        return;
+      }
+      var route = ship.querySelectorAll('.ship-route li');
+      var years = ship.querySelectorAll('.ship-years li');
+      var bar = ship.querySelector('.ship-years-bar');
+      /* Dipin tepat di bawah header yang menempel, agar bagian atas section tidak tertutup */
+      var tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: ship, start: function () { return 'top ' + headH() + 'px'; }, end: '+=120%', pin: true, scrub: M.scrub, anticipatePin: 1, invalidateOnRefresh: true }
+      })
+        .fromTo(ship.querySelector('.ship-media'), { clipPath: 'inset(12% 10% 12% 12% round 8px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1 }, 0)
+        .fromTo(ship.querySelector('.ship-media img'), { scale: 1.2 }, { scale: 1, duration: 1.2 }, 0)
+        .fromTo(ship.querySelectorAll('.ship-body .h2, .ship-body .lede'), { opacity: 0, y: dist }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.3, ease: 'power2.out' }, 0.05);
+      if (route.length) tl.fromTo(route, { opacity: 0.2, x: -dist * 0.5 }, { opacity: 1, x: 0, stagger: 0.18, duration: 0.25, ease: 'power2.out' }, 0.35);
+      /* Tahun sponsor: garis tembaga merambat 2011 ke 2016, tiap tahun menyala saat garis lewat */
+      if (bar) tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 0.85 }, 0.35);
+      if (years.length) tl.fromTo(years, { opacity: 0.2, y: dist * 0.4 }, { opacity: 1, y: 0, stagger: 0.85 / years.length, duration: 0.2, ease: 'power2.out' }, 0.35);
+      tl.fromTo(ship.querySelector('.ship-note'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.2)
+        .to({}, { duration: 0.2 });
+    });
 
     /* CTA penutup: dipin satu layar; foto membuka dari kartu ke layar penuh, lalu teks dan tombol naik */
     var fcta = document.querySelector('.fcta-pin');

@@ -197,4 +197,69 @@
       svg.appendChild(g);
     }
   }
+
+  /* ---------- Daftar isi artikel: tandai bagian yang sedang dibaca ---------- */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var tocTargets = tocLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  if (tocLinks.length && tocTargets.every(Boolean)) {
+    var tocTick = false;
+    var markToc = function () {
+      tocTick = false;
+      var line = window.innerHeight * 0.35, active = 0;
+      tocTargets.forEach(function (t, i) { if (t.getBoundingClientRect().top < line) active = i; });
+      tocLinks.forEach(function (a, i) {
+        if (i === active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', function () { if (!tocTick) { tocTick = true; requestAnimationFrame(markToc); } }, { passive: true });
+    markToc();
+  }
+
+  /* ---------- Panduan memilih mesin las: tab kebutuhan, foto dan rekomendasi berganti ---------- */
+  var chooser = document.querySelector('[data-chooser]');
+  if (chooser) {
+    var cTabs = Array.prototype.slice.call(chooser.querySelectorAll('[role="tab"]'));
+    var cPanels = cTabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var cIndex = 0;
+    var canAnimate = function () {
+      return window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    };
+    cPanels.forEach(function (p, i) { p.hidden = i !== 0; });
+    var showPanel = function (next, focus) {
+      if (next === cIndex) return;
+      var prev = cIndex, from = cPanels[prev], to = cPanels[next];
+      cIndex = next;
+      cTabs.forEach(function (t, i) {
+        t.setAttribute('aria-selected', i === next ? 'true' : 'false');
+        t.tabIndex = i === next ? 0 : -1;
+      });
+      if (focus) cTabs[next].focus();
+      to.hidden = false;
+      if (!canAnimate()) { from.hidden = true; return; }
+      /* Foto baru disapu masuk dari arah tab yang dipilih, lalu teks rekomendasi naik berurutan */
+      var dir = next > prev ? 1 : -1;
+      var media = to.querySelector('.chooser-media'), pic = to.querySelector('.chooser-media img');
+      var body = to.querySelectorAll('.chooser-body > *');
+      gsap.killTweensOf([from, media, pic, body]);
+      gsap.set(to, { zIndex: 2, opacity: 1 });
+      gsap.set(from, { zIndex: 1 });
+      gsap.timeline({ onComplete: function () { from.hidden = true; gsap.set([from, to], { clearProps: 'zIndex,opacity' }); } })
+        .fromTo(media, { clipPath: dir > 0 ? 'inset(0% 0% 0% 100% round 8px)' : 'inset(0% 100% 0% 0% round 8px)' }, { clipPath: 'inset(0% 0% 0% 0% round 8px)', duration: 0.8, ease: 'expo.out' }, 0)
+        .fromTo(pic, { scale: 1.12 }, { scale: 1, duration: 1.1, ease: 'expo.out' }, 0)
+        .to(from.querySelectorAll('.chooser-body > *'), { opacity: 0, y: -12, duration: 0.2, stagger: 0.03, ease: 'power2.in' }, 0)
+        .fromTo(body, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.06, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.18)
+        .set(from.querySelectorAll('.chooser-body > *'), { clearProps: 'transform,opacity' });
+    };
+    cTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { showPanel(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = null;
+        if (k === 'ArrowRight' || k === 'ArrowDown') n = (cIndex + 1) % cTabs.length;
+        if (k === 'ArrowLeft' || k === 'ArrowUp') n = (cIndex - 1 + cTabs.length) % cTabs.length;
+        if (k === 'Home') n = 0;
+        if (k === 'End') n = cTabs.length - 1;
+        if (n !== null) { e.preventDefault(); showPanel(n, true); }
+      });
+    });
+  }
 })();

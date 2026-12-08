@@ -20,6 +20,14 @@ const PH = {
   drill: { d: 'd/d9', f: 'Drill_bits_2017_G1.jpg', w: 5600, h: 3500, alt: 'Deretan mata bor spiral berjajar rapat' },
   pipes: { d: '9/9e', f: 'Assortment_of_rusty_pipes_1.jpg', w: 5311, h: 3276, alt: 'Tumpukan pipa baja di halaman gudang' },
   fall: { d: '4/41', f: 'Residential_construction_fall_arrest_%289256408986%29.jpg', w: 2736, h: 3648, alt: 'Pekerja naik tangga di rangka dinding kayu' },
+  site: { d: 'a/a5', f: 'Baliwagenyo_welder_with_green_hard_hat_working_atop_a_petrol_station_metal_structure_01.jpg', w: 5184, h: 3888, alt: 'Juru las berhelm dan bersabuk pengaman mengelas di atas rangka baja proyek' },
+  shop: { d: '6/6b', f: 'Shielded_metal_arc_welding_at_TWI_Ltd.jpg', w: 2000, h: 3008, alt: 'Juru las berhelm las mengelas busur listrik di bengkel, percikan api di permukaan baja' },
+  student: { d: '7/79', f: 'Welding_Student.jpg', w: 3840, h: 5760, alt: 'Siswa kejuruan berhelm las, sarung tangan kulit, dan apron mengelas pipa baja, percikan api di sekitarnya' },
+  shopper: { d: 'd/dc', f: 'Man_organizing_shelves_while_selecting_wooden_planks_in_a_hardware_store.jpg', w: 6048, h: 4024, alt: 'Pembeli memilih papan kayu di rak toko bangunan' },
+  truck: { d: 'c/cf', f: 'Truck_backs_up_to_loading_dock_%2842111562102%29.jpg', w: 4032, h: 3024, alt: 'Truk boks putih mundur ke dok muat gudang' },
+  stock: { d: '5/51', f: 'Warehouse-plastic_industry.jpg', w: 3072, h: 2304, alt: 'Interior gudang dengan rak tinggi berisi barang di atas palet' },
+  contest: { d: '8/85', f: 'Try_A_Trade_-_Skills_Canada_TTC_-_double_welder-65_%2824968129613%29.jpg', w: 6324, h: 4221, alt: 'Dua siswa berhelm las mengelas di bilik praktik, percikan api di sekitar meja' },
+  loading: { d: '7/77', f: 'Container_loading_with_forklift_at_warehouse_in_Thailand.jpg', w: 3024, h: 4032, alt: 'Forklift memuat kardus barang ke dalam kontainer di depan gudang' },
   hinge: { d: 'f/f0', f: 'Hinge_on_blue_dumpster.jpg', w: 4832, h: 3614, alt: 'Engsel baja pada pintu logam biru' },
 };
 function img(key, { sizes = '100vw', pos = '', eager = false } = {}) {
@@ -74,10 +82,10 @@ const divName = { teknik: 'Peralatan teknik', bangunan: 'Aksesoris bangunan' };
 
 /* ---------- Artikel ---------- */
 const ARTICLES = [
-  { slug: 'mesin-las-inverter-atau-trafo', cat: 'panduan', catName: 'Panduan memilih mesin', title: 'Mesin las inverter atau trafo: mana yang cocok untuk bengkel Anda?', photo: 'gmaw', live: true },
-  { slug: '', cat: 'tips', catName: 'Tips pengelasan', title: 'Memilih elektroda sesuai ketebalan pelat', photo: 'pipes' },
-  { slug: '', cat: 'perawatan', catName: 'Perawatan alat teknik', title: 'Merawat mesin las agar awet dipakai', photo: 'drill' },
-  { slug: '', cat: 'bangunan', catName: 'Aksesoris bangunan', title: 'Memilih aksesoris pintu untuk proyek perumahan', photo: 'fall' },
+  { slug: 'mesin-las-inverter-atau-trafo', cat: 'panduan', catName: 'Panduan memilih mesin', title: 'Mesin las inverter atau trafo: mana yang cocok untuk bengkel Anda?', excerpt: 'Beda cara kerja, kapan memilih masing-masing, dan apa yang perlu dicek sebelum membeli.', photo: 'gmaw', live: true },
+  { slug: '', cat: 'tips', catName: 'Tips pengelasan', title: 'Memilih elektroda sesuai ketebalan pelat', excerpt: 'Cara mencocokkan jenis dan diameter elektroda dengan tebal pelat yang dikerjakan.', photo: 'pipes' },
+  { slug: '', cat: 'perawatan', catName: 'Perawatan alat teknik', title: 'Merawat mesin las agar awet dipakai', excerpt: 'Kebiasaan sederhana sebelum dan sesudah mengelas agar mesin jarang masuk servis.', photo: 'drill' },
+  { slug: '', cat: 'bangunan', catName: 'Aksesoris bangunan', title: 'Memilih aksesoris pintu untuk proyek perumahan', excerpt: 'Engsel, handle, dan kunci yang cocok untuk pintu rumah dalam jumlah proyek.', photo: 'fall' },
 ];
 const ART_CATS = [['tips', 'Tips pengelasan'], ['panduan', 'Panduan memilih mesin'], ['perawatan', 'Perawatan alat teknik'], ['bangunan', 'Aksesoris bangunan']];
 
@@ -102,7 +110,7 @@ function header(r, active) {
   <div class="utility">
     <div class="container">
       <a href="${r}dealer-service-center.html" class="hide-s"><svg aria-hidden="true"><use href="#i-pin"/></svg>Dealer &amp; service center</a>
-      <a href="${r}galeri.html" class="hide-s">Galeri</a>
+      <a href="${r}tentang-kami.html#galeri" class="hide-s">Galeri</a>
       <a href="${r}kontak.html#faq">FAQ</a>
       <a href="https://wa.me/?text=Halo%20Panatek%2C%20saya%20ingin%20bertanya." data-wa="Halo Panatek, saya ingin bertanya."><svg aria-hidden="true"><use href="#i-chat"/></svg>Chat WhatsApp</a>
     </div>
@@ -139,14 +147,14 @@ function header(r, active) {
     <a href="${r}produk.html"${cur('produk')}>Produk</a>
     <a href="${r}dealer-service-center.html"${cur('dealer')}>Dealer &amp; Service Center</a>
     <a href="${r}artikel.html"${cur('artikel')}>Artikel</a>
-    <a href="${r}galeri.html"${cur('galeri')}>Galeri</a>
+    <a href="${r}tentang-kami.html#galeri">Galeri</a>
     <a href="${r}kontak.html"${cur('kontak')}>Kontak</a>
     <a class="btn" href="${r}kontak.html#penawaran">Minta Penawaran</a>
   </nav>
 </header>`;
 }
 
-const CREDITS = `<p data-credits hidden>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Construction_workers_in_Mexico.jpg">Tomascastelazo</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg">Reinhold Möller Ermell</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar_up_close.jpg">W.carter</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Shower_of_Sparks.jpg">Colowokanga</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Residential_construction_fall_prevention_(9253627281).jpg">NIOSH</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Warehouse-plastic_industry2.jpg">Cjp24</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Assortment_of_rusty_pipes_1.jpg">W.carter</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Sythen,_Werkzeughalle_der_Quarzwerke_--_2015_--_01117.jpg">Dietmar Rabich</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:DIY_means_choosing_the_right_tool_for_the_purpose_-_a_watchmaker%27s_nightmare.jpg">Franz van Duns</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:GMAW.welding.af.ncs.jpg">William M. Plate Jr.</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Mig_wielder.jpg">Luke Haggart</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Hinge_on_blue_dumpster.jpg">W.carter</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Wasserhahn.jpg">Matthew Bowden</a> (attribution), <a href="https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Christiansborg_--_2017_--_1485.jpg">Dietmar Rabich</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Steel_iron_construction_worker_-_8338.jpg">Jorge Royan</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Making_sparks_for_parts_(8625882).jpg">U.S. Air Force</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Welder_at_work_(Unsplash).jpg">Chetan Menaria</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg">Axisadman</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Drill_bits_2017_G1.jpg">George Chernilevsky</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Residential_construction_fall_arrest_(9256408986).jpg">NIOSH</a> (public domain), Wikimedia Commons.</p>`;
+const CREDITS = `<p data-credits hidden>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Man_organizing_shelves_while_selecting_wooden_planks_in_a_hardware_store.jpg">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Truck_backs_up_to_loading_dock_(42111562102).jpg">Eric Fischer</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Warehouse-plastic_industry.jpg">Cjp24</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Try_A_Trade_-_Skills_Canada_TTC_-_double_welder-65_(24968129613).jpg">University of the Fraser Valley</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Container_loading_with_forklift_at_warehouse_in_Thailand.jpg">Goterrestrial</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Welding_Student.jpg">TSTC</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Baliwagenyo_welder_with_green_hard_hat_working_atop_a_petrol_station_metal_structure_01.jpg">FBenjr123</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Shielded_metal_arc_welding_at_TWI_Ltd.jpg">TWI Ltd</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Construction_workers_in_Mexico.jpg">Tomascastelazo</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Various_tools_hanging_on_a_pegboard_in_a_workshop_setting_with_natural_light_filtering_in.jpg">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Zimmermann_nagelt_Verschalung-20160531-RM-110839.jpg">Reinhold Möller Ermell</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar_up_close.jpg">W.carter</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Shower_of_Sparks.jpg">Colowokanga</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Residential_construction_fall_prevention_(9253627281).jpg">NIOSH</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Warehouse-plastic_industry2.jpg">Cjp24</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Assortment_of_rusty_pipes_1.jpg">W.carter</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Sythen,_Werkzeughalle_der_Quarzwerke_--_2015_--_01117.jpg">Dietmar Rabich</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:DIY_means_choosing_the_right_tool_for_the_purpose_-_a_watchmaker%27s_nightmare.jpg">Franz van Duns</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:GMAW.welding.af.ncs.jpg">William M. Plate Jr.</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Mig_wielder.jpg">Luke Haggart</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Hinge_on_blue_dumpster.jpg">W.carter</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Wasserhahn.jpg">Matthew Bowden</a> (attribution), <a href="https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Christiansborg_--_2017_--_1485.jpg">Dietmar Rabich</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Steel_iron_construction_worker_-_8338.jpg">Jorge Royan</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Making_sparks_for_parts_(8625882).jpg">U.S. Air Force</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Welder_at_work_(Unsplash).jpg">Chetan Menaria</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg">Axisadman</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Drill_bits_2017_G1.jpg">George Chernilevsky</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Residential_construction_fall_arrest_(9256408986).jpg">NIOSH</a> (public domain), Wikimedia Commons.</p>`;
 
 function footer(r) {
   return `<footer class="foot dark">
@@ -156,13 +164,11 @@ function footer(r) {
         <a class="foot-logo" href="${r}index.html" aria-label="PT. Panatek Mulya Sejahtera, ke beranda"><img src="${r}assets/logo/panatek-vertical-white.png" width="369" height="360" alt="" loading="lazy"></a>
         <h2>Hubungi kami</h2>
         <p>Supplier peralatan teknik dan aksesoris bangunan sejak 1978. Glodok, Jakarta Barat.</p>
-        <a class="btn btn--sm" href="https://wa.me/?text=Halo%20Panatek%2C%20saya%20ingin%20bertanya." data-wa="Halo Panatek, saya ingin bertanya."><svg aria-hidden="true"><use href="#i-chat"/></svg>Chat WhatsApp</a>
       </div>
       <div class="foot-cols">
-        <nav aria-label="Perusahaan"><h2>Perusahaan</h2><ul><li><a href="${r}tentang-kami.html">Tentang Kami</a></li><li><a href="${r}tentang-kami.html#sejarah">Sejarah</a></li><li><a href="${r}galeri.html">Galeri</a></li><li><a href="${r}kontak.html">Kontak</a></li></ul></nav>
+        <nav aria-label="Perusahaan"><h2>Perusahaan</h2><ul><li><a href="${r}tentang-kami.html">Tentang Kami</a></li><li><a href="${r}tentang-kami.html#sejarah">Sejarah</a></li><li><a href="${r}tentang-kami.html#galeri">Galeri</a></li><li><a href="${r}kontak.html">Kontak</a></li></ul></nav>
         <nav aria-label="Produk"><h2>Produk</h2><ul><li><a href="${r}produk.html">Semua produk</a></li><li><a href="${r}produk.html?divisi=teknik">Peralatan teknik</a></li><li><a href="${r}produk.html?divisi=bangunan">Aksesoris bangunan</a></li><li><a href="${r}produk.html#brand">Telusuri per brand</a></li></ul></nav>
         <nav aria-label="Dukungan"><h2>Dukungan</h2><ul><li><a href="${r}dealer-service-center.html">Dealer &amp; service center</a></li><li><a href="${r}dealer-service-center.html#garansi">Garansi &amp; purna jual</a></li><li><a href="${r}dealer-service-center.html#jadi-dealer">Jadi dealer Panatek</a></li><li><a href="${r}kontak.html#faq">FAQ</a></li></ul></nav>
-        <nav aria-label="Artikel"><h2>Artikel</h2><ul><li><a href="${r}artikel.html">Semua artikel</a></li><li><a href="${r}artikel.html?kategori=panduan">Panduan memilih mesin</a></li><li><a href="${r}artikel.html?kategori=perawatan">Perawatan alat teknik</a></li><li><a href="${r}kontak.html#penawaran">Minta penawaran</a></li></ul></nav>
       </div>
     </div>
     <div class="foot-base">
@@ -174,7 +180,7 @@ function footer(r) {
 }
 
 /* CTA penutup satu layar, bentuknya sama dengan beranda */
-function finalCta(r, title = ['Siap memulai', 'proyek Anda?'], sub = 'Ceritakan kebutuhan Anda. Tim penjualan Panatek membalas lewat WhatsApp.', produk = '') {
+function finalCta(r, title = ['Siap memulai', 'proyek Anda?'], sub = 'Ceritakan kebutuhan Anda. Tim penjualan Panatek membalas lewat WhatsApp.', produk = '', actions = '') {
   const u = (n) => `https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Making_sparks_for_parts_%288625882%29.jpg/${n}px-Making_sparks_for_parts_%288625882%29.jpg`;
   return `<section class="final-cta dark" id="cta-penutup" aria-labelledby="cta-title">
     <div class="fcta-pin">
@@ -186,8 +192,8 @@ function finalCta(r, title = ['Siap memulai', 'proyek Anda?'], sub = 'Ceritakan 
         <h2 class="fcta-title" id="cta-title"><span class="ln"><span>${title[0]}</span></span> <span class="ln"><span>${title[1]}</span></span></h2>
         <p class="fcta-sub">${sub}</p>
         <div class="fcta-actions">
-          <a class="btn" href="${r}kontak.html${produk ? `?produk=${produk}` : ''}#penawaran">Minta Penawaran</a>
-          <a class="btn btn--outline" href="${r}dealer-service-center.html">Cari dealer terdekat</a>
+          ${actions || `<a class="btn" href="${r}kontak.html${produk ? `?produk=${produk}` : ''}#penawaran">Minta Penawaran</a>
+          <a class="btn btn--outline" href="${r}dealer-service-center.html">Cari dealer terdekat</a>`}
         </div>
       </div>
     </div>
@@ -259,6 +265,7 @@ function pageHead(r, { trail, h1, lede, actions = '', id = 'page-title' }) {
   </section>`;
 }
 const band = (key, pos = '50% 50%') => `<figure class="page-band" data-pimg="0.14" data-slot="band" data-alt="${esc(PH[key].alt)}">${img(key, { eager: true, pos })}</figure>`;
+const photoSlot = (name, label, key, pos = '') => `<figure class="ph-slot ph-slot--img" data-slot="${name}" data-alt="${esc(label)}"><div class="ph"><svg aria-hidden="true"><use href="#i-camera"/></svg><span>${label}</span></div>${img(key, { sizes: '(min-width: 48rem) 33vw, 100vw', pos })}</figure>`;
 const slot = (name, label) => `<figure class="ph-slot" data-slot="${name}" data-alt="${esc(label)}"><div class="ph"><svg aria-hidden="true"><use href="#i-camera"/></svg><span>${label}</span></div></figure>`;
 const fill = (t) => `<span class="fill">${t}</span>`;
 
@@ -338,15 +345,19 @@ pages.push({ file: 'tentang-kami.html', active: 'tentang', title: 'Tentang Kami 
     </div>
   </section>
 
-  <section class="sec" id="kontribusi" aria-labelledby="kontribusi-title">
-    <div class="container split">
-      ${slot('sponsor-lks', 'Foto kegiatan LKS SMK')}
-      <div data-reveal>
+  <section class="ship" id="kontribusi" aria-labelledby="kontribusi-title">
+    <div class="ship-pin">
+      <figure class="ship-media" data-slot="sponsor-lks" data-alt="Foto kegiatan LKS SMK yang disponsori Panatek">${img('student', { sizes: '(min-width: 64rem) 50vw, 100vw', pos: '50% 40%' })}</figure>
+      <div class="ship-body">
         <h2 class="h2" id="kontribusi-title">Kontribusi dan sponsor</h2>
-        <div class="prose">
-          <p>Pada 2011 sampai 2016 Panatek menjadi sponsor Lomba Kompetensi Siswa (LKS) SMK, ajang keterampilan siswa sekolah kejuruan.</p>
-          <p>Kami ingin lulusan bengkel sekolah terbiasa dengan peralatan yang nanti mereka pakai di tempat kerja.</p>
+        <p class="lede">Pada 2011 sampai 2016 Panatek menjadi sponsor Lomba Kompetensi Siswa (LKS) SMK, ajang keterampilan siswa sekolah kejuruan.</p>
+        <div class="ship-years">
+          <span class="ship-years-bar" aria-hidden="true"></span>
+          <ol aria-label="Tahun Panatek menjadi sponsor LKS SMK">
+            ${[2011, 2012, 2013, 2014, 2015, 2016].map((y) => `<li class="num">${y}</li>`).join('\n            ')}
+          </ol>
         </div>
+        <p class="ship-note">Kami ingin lulusan bengkel sekolah terbiasa dengan peralatan yang nanti mereka pakai di tempat kerja.</p>
       </div>
     </div>
   </section>
@@ -368,41 +379,16 @@ pages.push({ file: 'tentang-kami.html', active: 'tentang', title: 'Tentang Kami 
     <div class="container">
       <div class="sec-head" data-reveal>
         <h2 class="h2" id="galeri-title">Galeri dan kegiatan</h2>
-        <a class="btn btn--outline btn--sm" href="${r}galeri.html">Buka galeri</a>
       </div>
       <ul class="gallery gallery--3" data-stagger>
-        <li>${slot('galeri-glodok', 'Foto toko Glodok')}<p class="cap">Toko Glodok</p></li>
-        <li>${slot('galeri-armada', 'Foto armada pengiriman')}<p class="cap">Armada pengiriman</p></li>
-        <li>${slot('galeri-gudang', 'Foto distribution center')}<p class="cap">Distribution center</p></li>
+        ${[['galeri-glodok', 'Toko Glodok', 'shopper', '40% 40%'], ['galeri-penjualan', 'Area penjualan', 'pegboard', ''], ['galeri-armada', 'Armada pengiriman', 'truck', '50% 60%'],
+           ['galeri-gudang', 'Distribution center', 'stock', ''], ['galeri-lks', 'Lomba kompetensi siswa', 'contest', '50% 60%'], ['galeri-peralatan', 'Penyerahan peralatan', 'loading', '50% 55%']]
+          .map(([id, c, k, pos]) => `<li>${photoSlot(id, `Foto ${lcFirst(c)}`, k, pos)}<p class="cap">${c}</p></li>`).join('\n        ')}
       </ul>
     </div>
   </section>
 
   ${finalCta(r)}` });
-
-/* Galeri */
-pages.push({ file: 'galeri.html', active: 'galeri', title: 'Galeri | Panatek', desc: 'Galeri Panatek: toko Glodok, armada pengiriman, distribution center, dan kegiatan sponsor LKS SMK.',
-  body: (r) => `
-  ${pageHead(r, { trail: [['Tentang Kami', 'tentang-kami.html'], ['Galeri']], h1: 'Galeri', lede: 'Toko, armada, gudang, dan kegiatan Panatek.' })}
-  ${[['glodok', 'Toko Glodok', 'Tempat Panatek bermula pada 1978.', ['Tampak depan toko', 'Area penjualan', 'Gudang toko']],
-     ['armada', 'Armada dan distribution center', 'Dua belas armada mengantar pesanan ke dealer dan lokasi proyek.', ['Armada pengiriman', 'Bongkar muat', 'Rak gudang']],
-     ['lks', 'Kegiatan dan sponsor', 'Sponsor Lomba Kompetensi Siswa SMK 2011-2016.', ['LKS SMK', 'Penyerahan peralatan', 'Peserta lomba']]]
-    .map(([id, h, p, caps], k) => `<section class="sec${k % 2 ? ' sec--paper' : ''}" id="${id}" aria-labelledby="${id}-title">
-    <div class="container">
-      <div class="sec-head sec-head--stack" data-reveal><h2 class="h2" id="${id}-title">${h}</h2><p class="lede">${p}</p></div>
-      <ul class="gallery gallery--3" data-stagger>
-        ${caps.map((c, i) => `<li>${slot(`galeri-${id}-${i + 1}`, `Foto ${c.toLowerCase()}`)}<p class="cap">${c}</p></li>`).join('\n        ')}
-      </ul>
-    </div>
-  </section>`).join('\n  ')}
-  <section class="sec" aria-labelledby="kirim-title">
-    <div class="container">
-      <div class="cta-bar dark" data-reveal>
-        <div><h2 id="kirim-title">Punya foto kegiatan bersama Panatek?</h2><p>Kirim ke tim kami untuk ditampilkan di galeri.</p></div>
-        <a class="btn btn--light" href="https://wa.me/?text=Halo%20Panatek%2C%20saya%20ingin%20mengirim%20foto%20untuk%20galeri." data-wa="Halo Panatek, saya ingin mengirim foto untuk galeri.">Kirim lewat WhatsApp</a>
-      </div>
-    </div>
-  </section>` });
 
 /* Produk */
 pages.push({ file: 'produk.html', active: 'produk', title: 'Produk | Panatek', desc: 'Produk Panatek: mesin las Rilon dan Nantong 999, mesin bor West Lake, peralatan teknik Maxton, aksesoris bangunan Alpha, Azura, Avalon, dan Kärcher.',
@@ -445,9 +431,22 @@ pages.push({ file: 'produk.html', active: 'produk', title: 'Produk | Panatek', d
         <h2 class="h2" id="panduan-title">Panduan memilih mesin las</h2>
         <a class="btn btn--outline btn--sm" href="${r}artikel/mesin-las-inverter-atau-trafo.html">Baca panduan lengkap</a>
       </div>
-      <div class="guide" data-stagger>
-        <div><h3>Pilih inverter bila</h3><ul class="checks"><li>Mesin sering dibawa ke lokasi kerja</li><li>Daya listrik di lokasi terbatas</li><li>Pekerjaan pelat tipis sampai sedang</li></ul><a class="link" href="${r}produk/rilon-mesin-las-inverter.html">Mesin las inverter Rilon</a></div>
-        <div><h3>Pilih trafo bila</h3><ul class="checks"><li>Mesin menetap di bengkel</li><li>Daya listrik bengkel besar</li><li>Pekerjaan berat setiap hari</li></ul><a class="link" href="${r}produk/nantong-999-mesin-las-trafo.html">Mesin las trafo Nantong 999</a></div>
+      <div class="chooser" data-chooser>
+        <div class="chooser-tabs" role="tablist" aria-label="Kebutuhan Anda">
+          <button type="button" role="tab" id="tab-inverter" aria-controls="pilih-inverter" aria-selected="true"><span>Mesin sering dibawa ke lokasi kerja</span></button>
+          <button type="button" role="tab" id="tab-trafo" aria-controls="pilih-trafo" aria-selected="false" tabindex="-1"><span>Mesin menetap di bengkel</span></button>
+        </div>
+        ${[['inverter', 'site', '50% 30%', 'Mesin las inverter', 'Ringan dan umumnya lebih hemat daya, sehingga mudah dibawa berpindah lokasi.', ['Mesin sering dibawa ke lokasi kerja', 'Daya listrik di lokasi terbatas', 'Pekerjaan pelat tipis sampai sedang'], 'rilon-mesin-las-inverter', 'Lihat mesin las inverter Rilon'],
+           ['trafo', 'shop', '50% 45%', 'Mesin las trafo', 'Bobotnya berat, tetapi konstruksinya sederhana dan tangguh untuk pemakaian harian.', ['Mesin menetap di bengkel', 'Daya listrik bengkel besar', 'Pekerjaan berat setiap hari'], 'nantong-999-mesin-las-trafo', 'Lihat mesin las trafo Nantong 999']]
+          .map(([id, ph, pos, h, p, list, slug, cta]) => `<div class="chooser-panel" role="tabpanel" id="pilih-${id}" aria-labelledby="tab-${id}">
+          <figure class="chooser-media">${img(ph, { sizes: '(min-width: 64rem) 55vw, 100vw', pos })}</figure>
+          <div class="chooser-body">
+            <h3>${h}</h3>
+            <p>${p}</p>
+            <ul class="checks">${list.map((x) => `<li>${x}</li>`).join('')}</ul>
+            <a class="btn" href="${r}produk/${slug}.html">${cta}</a>
+          </div>
+        </div>`).join('\n        ')}
       </div>
     </div>
   </section>
@@ -595,12 +594,16 @@ pages.push({ file: 'dealer-service-center.html', active: 'dealer', title: 'Deale
     </div>
   </section>
 
-  <section class="sec" id="pengiriman" aria-labelledby="kirim-title">
-    <div class="container split">
-      <figure class="media" data-pimg="0.12" data-slot="pengiriman" data-alt="Foto armada atau gudang Panatek">${img('warehouse', { sizes: '(min-width: 60rem) 45vw, 100vw' })}</figure>
-      <div data-reveal>
+  <section class="ship" id="pengiriman" aria-labelledby="kirim-title">
+    <div class="ship-pin">
+      <figure class="ship-media" data-slot="pengiriman" data-alt="Foto armada atau gudang Panatek">${img('warehouse', { sizes: '(min-width: 64rem) 50vw, 100vw' })}</figure>
+      <div class="ship-body">
         <h2 class="h2" id="kirim-title">Pengiriman Jabodetabek</h2>
-        <div class="prose"><p>Pesanan di Jakarta, Bogor, Depok, Tangerang, dan Bekasi diantar dengan 12 armada Panatek, ke dealer maupun langsung ke lokasi proyek.</p><p>Untuk kota lain, tim kami bantu atur pengiriman lewat dealer terdekat.</p></div>
+        <p class="lede">Pesanan diantar dengan 12 armada Panatek, ke dealer maupun langsung ke lokasi proyek.</p>
+        <ol class="ship-route" aria-label="Kota tujuan pengiriman">
+          ${['Jakarta', 'Bogor', 'Depok', 'Tangerang', 'Bekasi'].map((k, i) => `<li><span class="num">0${i + 1}</span>${k}</li>`).join('\n          ')}
+        </ol>
+        <p class="ship-note">Untuk kota lain, tim kami bantu atur pengiriman lewat dealer terdekat.</p>
       </div>
     </div>
   </section>
@@ -642,11 +645,13 @@ pages.push({ file: 'artikel.html', active: 'artikel', title: 'Artikel | Panatek'
       </div>
       <p class="filter-status" aria-live="polite" data-filter-status="#alist"></p>
       <ul class="agrid" id="alist" data-stagger>
-        ${ARTICLES.map((a) => `<li class="acard" data-cat="${a.cat}"><figure>${img(a.photo, { sizes: '(min-width: 60rem) 30vw, 100vw' })}</figure><div class="body"><p class="note">${a.catName}</p><h3>${a.live ? `<a href="${r}artikel/${a.slug}.html">${a.title}</a>` : a.title}</h3>${a.live ? '' : '<p class="soon">Segera terbit</p>'}</div></li>`).join('\n        ')}
+        ${ARTICLES.map((a) => acard(r, a)).join('\n        ')}
       </ul>
     </div>
   </section>
   ${finalCta(r, ['Masih ragu', 'memilih alat?'], 'Ceritakan pekerjaan Anda. Tim kami bantu memilih produk yang sesuai.')}` });
+
+const acard = (r, a) => `<li class="acard" data-cat="${a.cat}"><figure>${img(a.photo, { sizes: '(min-width: 60rem) 30vw, 100vw' })}</figure><div class="body"><h3>${a.live ? `<a href="${r}artikel/${a.slug}.html">${a.title}</a>` : a.title}</h3><p class="excerpt">${a.excerpt}</p><p class="acard-meta"><span>${a.catName}</span>${a.live ? '' : '<span class="soon">Segera terbit</span>'}</p></div></li>`;
 
 /* Artikel detail (template) */
 pages.push({ file: 'artikel/mesin-las-inverter-atau-trafo.html', depth: 1, active: 'artikel', title: 'Mesin las inverter atau trafo? | Panatek', desc: 'Perbedaan mesin las inverter dan trafo, kapan memilih masing-masing, dan apa yang perlu dicek sebelum membeli.',
@@ -656,10 +661,7 @@ pages.push({ file: 'artikel/mesin-las-inverter-atau-trafo.html', depth: 1, activ
       <div class="container">
         ${crumbs(r, [['Artikel', 'artikel.html'], ['Panduan memilih mesin']])}
         <h1 class="page-title article-title" id="page-title">Mesin las inverter atau trafo: mana yang cocok untuk bengkel Anda?</h1>
-        <div class="answer">
-          <h2>Jawaban singkat</h2>
-          <p>Pilih inverter bila mesin sering dibawa ke lokasi kerja dan daya listrik terbatas. Pilih trafo bila mesin menetap di bengkel dengan daya besar dan dipakai untuk pekerjaan berat setiap hari.</p>
-        </div>
+        <figure class="article-cover">${img('gmaw', { sizes: '(min-width: 90rem) 1280px, 100vw', pos: '50% 38%', eager: true })}</figure>
       </div>
     </header>
     <div class="container article">
@@ -670,8 +672,8 @@ pages.push({ file: 'artikel/mesin-las-inverter-atau-trafo.html', depth: 1, activ
           <li><a href="#inverter">Kapan memilih inverter</a></li>
           <li><a href="#trafo">Kapan memilih trafo</a></li>
           <li><a href="#cek">Yang perlu dicek sebelum membeli</a></li>
+          <li><a href="#pertanyaan">Pertanyaan umum</a></li>
           <li><a href="#rekomendasi">Rekomendasi produk</a></li>
-          <li><a href="#faq">Pertanyaan umum</a></li>
         </ol>
       </nav>
       <div class="prose prose--article">
@@ -697,11 +699,7 @@ pages.push({ file: 'artikel/mesin-las-inverter-atau-trafo.html', depth: 1, activ
           <li><strong>Duty cycle.</strong> Angka ini menunjukkan berapa lama mesin bisa mengelas terus-menerus sebelum perlu istirahat.</li>
           <li><strong>Servis.</strong> Pastikan ada tempat servis yang mudah dijangkau. Panatek punya service center di enam kota.</li>
         </ol>
-        <h2 id="rekomendasi">Rekomendasi produk</h2>
-        <ul class="pgrid pgrid--2" data-stagger>
-          ${PRODUCTS.slice(0, 2).map((p) => prodCard(r, p)).join('\n          ')}
-        </ul>
-        <h2 id="faq">Pertanyaan umum</h2>
+        <h2 id="pertanyaan">Pertanyaan umum</h2>
         ${faq([
           ['Apakah mesin las inverter bisa dipakai di listrik rumah?', 'Banyak mesin inverter dirancang untuk daya rendah. Cek kebutuhan daya di spesifikasi mesin dan bandingkan dengan daya listrik rumah Anda.'],
           ['Mana yang lebih awet?', 'Keduanya awet bila dipakai sesuai kapasitas dan dirawat rutin. Hindari memakai mesin melebihi duty cycle-nya.'],
@@ -710,9 +708,23 @@ pages.push({ file: 'artikel/mesin-las-inverter-atau-trafo.html', depth: 1, activ
           <p><strong>Ditulis oleh Tim Panatek</strong></p>
           <p class="note">Draf artikel. Tinjau isinya bersama tim teknis sebelum diterbitkan.</p>
         </footer>
+        <section class="related-box" id="rekomendasi" aria-labelledby="rek-title">
+          <h2 id="rek-title">Rekomendasi produk</h2>
+          <ul>
+            ${PRODUCTS.slice(0, 2).map((p) => `<li><div><p>${p.brand}</p><h3>${p.name} ${p.brand}</h3></div><a class="btn btn--light btn--sm" href="${r}produk/${p.slug}.html">Lihat produk</a></li>`).join('\n            ')}
+          </ul>
+        </section>
       </div>
     </div>
   </article>
+  <section class="sec more-articles" aria-labelledby="more-title">
+    <div class="container">
+      <div class="sec-head"><h2 class="h3" id="more-title">Artikel lainnya</h2><a class="btn btn--outline btn--sm" href="${r}artikel.html">Semua artikel</a></div>
+      <ul class="agrid" data-stagger>
+        ${ARTICLES.filter((a) => a.slug !== 'mesin-las-inverter-atau-trafo').slice(0, 3).map((a) => acard(r, a)).join('\n        ')}
+      </ul>
+    </div>
+  </section>
   ${finalCta(r, ['Bingung memilih', 'mesin las?'], 'Ceritakan pekerjaan Anda. Tim kami bantu memilih mesin yang sesuai.')}` });
 
 /* Kontak */
@@ -724,12 +736,14 @@ pages.push({ file: 'kontak.html', active: 'kontak', title: 'Kontak | Panatek', d
     <div class="container contact-grid">
       <div>
         <h2 class="h3" id="kantor-title">Kantor pusat</h2>
+        <!-- DATA DUMMY: alamat, jam, telepon, email, WhatsApp, dan akun sosial media di bawah ini contoh. Ganti dengan data resmi Panatek sebelum diterbitkan. -->
         <dl class="info">
-          <div><dt>Alamat</dt><dd>Glodok, Jakarta Barat<br>${fill('Alamat lengkap menyusul')}</dd></div>
-          <div><dt>Jam operasional</dt><dd>Senin sampai Sabtu<br><span class="muted">Jam buka menyusul</span></dd></div>
-          <div><dt>Telepon dan email</dt><dd>${fill('Nomor telepon dan email menyusul')}</dd></div>
-          <div><dt>WhatsApp</dt><dd>Tim penjualan membalas di jam operasional.</dd></div>
-          <div><dt>Sosial media</dt><dd><span class="muted">Akun resmi Panatek menyusul</span></dd></div>
+          <div><dt>Alamat</dt><dd>Jl. Hayam Wuruk No. 123, Glodok<br>Taman Sari, Jakarta Barat 11120</dd></div>
+          <div><dt>Jam operasional</dt><dd>Senin sampai Jumat, 08.00 sampai 17.00<br>Sabtu, 08.00 sampai 14.00</dd></div>
+          <div><dt>Telepon</dt><dd><a href="tel:+622100000000">(021) 0000 0000</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:info@panatek.co.id">info@panatek.co.id</a></dd></div>
+          <div><dt>WhatsApp</dt><dd>0812 0000 0000<br><span class="muted">Tim penjualan membalas di jam operasional.</span></dd></div>
+          <div><dt>Sosial media</dt><dd>Instagram @panatek.id<br>Facebook Panatek Mulya Sejahtera</dd></div>
         </dl>
         <div class="actions">
           <a class="btn" href="https://wa.me/?text=" data-wa="Halo Panatek, saya ingin bertanya."><svg aria-hidden="true"><use href="#i-chat"/></svg>Chat WhatsApp</a>
@@ -764,7 +778,9 @@ pages.push({ file: 'kontak.html', active: 'kontak', title: 'Kontak | Panatek', d
         ['Bagaimana cara menjadi dealer?', 'Hubungi tim kami lewat WhatsApp dan ceritakan lokasi serta jenis toko Anda.'],
       ])}
     </div>
-  </section>` });
+  </section>
+  ${finalCta(r, ['Lebih suka', 'datang langsung?'], 'Kunjungi kantor kami di Glodok, atau temukan dealer dan service center Panatek di kota Anda.', '', `<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Glodok%20Jakarta%20Barat" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Petunjuk arah</a>
+          <a class="btn btn--outline" href="${r}dealer-service-center.html">Cari dealer terdekat</a>`)}` });
 
 /* ---------- Tulis ---------- */
 for (const p of pages) {
