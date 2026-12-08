@@ -820,6 +820,7 @@ body { background: var(--color-paper); }
 .sc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
 .sc { display: grid; align-content: start; gap: var(--space-sm); padding: var(--pad-s); background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
 .sc h3 { font-size: var(--text-xl); font-weight: 700; }
+.sc address { font-style: normal; line-height: 1.55; }
 .sc .btn { justify-self: start; margin-top: var(--space-xs); }
 .feature-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--pad-m); }
 .feature-row li { padding-top: var(--space-lg); border-top: 1px solid var(--color-rule-strong); }
@@ -973,7 +974,7 @@ body { background: var(--color-paper); }
 .related-box h3 { font-size: var(--text-lg); font-weight: 700; color: var(--color-on-dark); }
 .related-box .btn { flex: none; }
 .more-articles { border-top: 1px solid var(--color-rule); }
-@media (min-width: 60.0625rem) { .more-articles .agrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 60.0625rem) { .agrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } } /* daftar artikel dan "Artikel lainnya": 3 kartu per baris di desktop, 2 di tablet, 1 di ponsel */
 @media (max-width: 40rem) {
   .article-cover { aspect-ratio: 16 / 10; margin-top: var(--pad-s); }
   .related-box { padding: var(--space-xs) var(--pad-s); }

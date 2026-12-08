@@ -89,6 +89,15 @@ const ARTICLES = [
 ];
 const ART_CATS = [['tips', 'Tips pengelasan'], ['panduan', 'Panduan memilih mesin'], ['perawatan', 'Perawatan alat teknik'], ['bangunan', 'Aksesoris bangunan']];
 
+// DATA DUMMY: alamat service center contoh, ganti dengan alamat resmi
+const SC_ADDR = {
+  Jakarta: 'Jl. Hayam Wuruk No. 123, Glodok<br>Taman Sari, Jakarta Barat 11120',
+  Bandung: 'Jl. Soekarno-Hatta No. 456<br>Batununggal, Bandung 40266',
+  Pekanbaru: 'Jl. Tuanku Tambusai No. 78<br>Payung Sekaki, Pekanbaru 28292',
+  Surabaya: 'Jl. Kenjeran No. 210<br>Tambaksari, Surabaya 60134',
+  Bali: 'Jl. Gatot Subroto Barat No. 99<br>Denpasar Utara, Denpasar 80116',
+  Makassar: 'Jl. Urip Sumoharjo No. 150<br>Panakkukang, Makassar 90231',
+};
 const CITIES = [['Jakarta', 106.85, -6.2, -0.5, 'end'], ['Bandung', 107.6, -6.95, 1.1], ['Pekanbaru', 101.45, 0.5], ['Surabaya', 112.75, -7.25, -0.5], ['Bali', 115.2, -8.65, 0.9], ['Makassar', 119.4, -5.15]];
 
 /* ---------- Potongan bersama ---------- */
@@ -589,7 +598,8 @@ pages.push({ file: 'dealer-service-center.html', active: 'dealer', title: 'Deale
     <div class="container">
       <div class="sec-head" data-reveal><h2 class="h2" id="sc-title">Service center</h2></div>
       <ul class="sc-grid" data-stagger>
-        ${CITIES.map((c) => `<li class="sc"><h3>${c[0]}</h3><p class="muted">Alamat lengkap menyusul</p><a class="btn btn--outline btn--sm" href="https://wa.me/?text=" data-wa="Halo Panatek, saya ingin servis di service center ${c[0]}." aria-label="Hubungi service center ${c[0]}">Hubungi</a></li>`).join('\n        ')}
+        <!-- DATA DUMMY: alamat service center di bawah ini contoh. Ganti dengan alamat resmi sebelum diterbitkan. -->
+        ${CITIES.map((c) => `<li class="sc"><h3>${c[0]}</h3><address class="muted">${SC_ADDR[c[0]]}</address><a class="btn btn--outline btn--sm" href="https://wa.me/?text=" data-wa="Halo Panatek, saya ingin servis di service center ${c[0]}." aria-label="Hubungi service center ${c[0]}">Hubungi</a></li>`).join('\n        ')}
       </ul>
     </div>
   </section>
